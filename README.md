@@ -8,6 +8,9 @@ and delete an expense. It is also the running example of the AI4SE course
 All data stays in your browser (`localStorage`): there is no account, no server and
 no network call.
 
+**Live (course training server):** <https://calcapp-v06.gse.streamtex.org> — `v0.3.1`,
+deployed with `/gse:deploy` on 2026-12-10.
+
 ## Features (v0.1)
 
 - **Two pages with navigation** — a *Dashboard* (`/`) and an *Add Expense* page

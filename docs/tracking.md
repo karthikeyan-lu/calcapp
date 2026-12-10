@@ -118,6 +118,15 @@ The card itself goes in `docs/project.md` of the mini-project. Here, only:
 | Trainer's verdict | green / reduce |
 | What I reduced, if "reduce" | |
 
+## Deployment — CalcApp (course training server)
+
+| Item | Value |
+|---|---|
+| Live address | <https://calcapp-v06.gse.streamtex.org> |
+| Version / date | v0.3.1 · 2026-12-10 |
+| `/gse:deploy` result | healthy (HTTP 200) · identifier `v06` |
+| Data volume | `~/ai4se/ai4se-kit/tutor data` run once (`/data` on the server) |
+
 ## Days 5 and 6 — your mini-project, short sprints
 
 Copy this sheet once into your mini-project (in its folder, the same command with its own path):

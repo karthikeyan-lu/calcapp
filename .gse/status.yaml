@@ -77,8 +77,15 @@ workflow_observations:
   timestamp: '2026-12-10T14:35:58Z'
   sprint: 3
   summarized: false
-last_activity: /gse:deliver
-last_activity_timestamp: '2026-12-10T14:35:58Z'
+- axis: workflow_health
+  moment: closure:/gse:deploy
+  observation: v0.3.1 deployed healthy at https://calcapp-v06.gse.streamtex.org (HTTP 200); training mode, Phase 6
+  severity: info
+  timestamp: '2026-12-10T14:53:00Z'
+  sprint: 3
+  summarized: false
+last_activity: /gse:deploy
+last_activity_timestamp: '2026-12-10T14:53:00Z'
 activity_history:
 - activity: produce
   completed_at: '2026-12-10T14:24:10Z'
