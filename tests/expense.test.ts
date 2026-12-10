@@ -87,3 +87,17 @@ describe('RVW-4 — the date must be an ISO calendar date', () => {
     },
   )
 })
+
+// RVW-027 — iso-shaped but impossible calendar dates must also be rejected.
+describe('RVW-27 — the date must be a real calendar date', () => {
+  it.each(['2026-13-45', '2026-02-31', '2026-00-10'])('rejects %j', (date) => {
+    const result = validateExpense({ amount: 42.5, category: 'Food', date })
+
+    expect(result.ok).toBe(false)
+    if (!result.ok) expect(result.field).toBe('date')
+  })
+
+  it('accepts a real leap-day date', () => {
+    expect(validateExpense({ amount: 1, category: 'Food', date: '2028-02-29' }).ok).toBe(true)
+  })
+})

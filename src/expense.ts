@@ -55,5 +55,12 @@ export function validateExpense(input: ExpenseInput): ValidationResult {
     return { ok: false, field: 'date', message: 'Date must be YYYY-MM-DD' }
   }
 
+  // RVW-027: isIsoDate checks the shape only; this rejects calendar-invalid dates
+  // (e.g. 2026-02-31, 2026-13-45) by round-tripping through Date.
+  const parsed = new Date(`${date}T00:00:00Z`)
+  if (Number.isNaN(parsed.getTime()) || parsed.toISOString().slice(0, 10) !== date) {
+    return { ok: false, field: 'date', message: 'Date is not a valid calendar date' }
+  }
+
   return { ok: true, value: { amount, category: input.category, date } }
 }
