@@ -53,8 +53,8 @@ workflow_observations:
   timestamp: '2026-12-10T14:24:10Z'
   sprint: 3
   summarized: false
-last_activity: /gse:produce
-last_activity_timestamp: '2026-12-10T14:24:10Z'
+last_activity: "/gse:review"        # e.g., /gse:produce
+last_activity_timestamp: "2026-12-10T14:27:16Z"
 activity_history:
 - activity: produce
   completed_at: '2026-12-10T14:24:10Z'
