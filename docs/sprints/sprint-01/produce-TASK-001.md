@@ -8,7 +8,7 @@ gse:
   updated: "2026-12-10"
   traces:
     derives_from: [TASK-001]
-    implements: [REQ-002, REQ-103]
+    implements: [REQ-103]
 ---
 
 # PRODUCE — TASK-001 (fix MEDIUM review findings RVW-3..RVW-6)
@@ -30,12 +30,12 @@ gse:
 npm run dev
 # date field: type " 2026-11-10 " or "10/11/2026" -> rejected with a date message
 #   (YYYY-MM-DD only); a valid date is stored trimmed and counts in the month total
-# storage: in devtools, block/deny localStorage and submit -> the app still navigates
-#   home and shows the expense (no crash)
+# storage: in devtools, block/deny localStorage and submit -> the app shows
+#   "Could not save the expense …" and stays on the Add form (no silent loss)
 ```
 
 ## Inform-tier Decisions
 
 - Rejected non-ISO dates with a format message rather than a calendar-validity check (`2026-13-01` is still accepted as ISO-shaped) — matches the finding's scope (format, not calendar correctness).
-- `saveExpenses` swallows the storage error instead of surfacing a message — keeps the minimal v0.1 flow; a user-facing warning is a candidate future REQ.
+- `saveExpenses` now returns a success boolean and the add form surfaces a failed write instead of navigating away (RVW-014/036); a richer retry UI is a candidate future REQ.
 - The id fallback uses `Date.now()` + `Math.random()` (not a UUID) — adequate for a local key and dependency-free.

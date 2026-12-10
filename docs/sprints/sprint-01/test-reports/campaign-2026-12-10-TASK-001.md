@@ -10,7 +10,7 @@ gse:
   author: agent
   traces:
     derives_from: [TASK-001]
-    implements: [REQ-002, REQ-103]
+    implements: [REQ-103]
 ---
 
 # Test Campaign TCP-002 — TASK-001
