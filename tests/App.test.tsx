@@ -1,6 +1,6 @@
 import { render, screen } from '@testing-library/react'
 import { createMemoryRouter, RouterProvider } from 'react-router'
-import App, { routes } from '../src/App'
+import { routes } from '../src/App'
 
 function renderAt(path: string) {
   const router = createMemoryRouter(routes, { initialEntries: [path] })
@@ -9,7 +9,7 @@ function renderAt(path: string) {
 
 describe('App', () => {
   it('shows the CalcApp title on the home page', () => {
-    render(<App />)
+    renderAt('/')
     expect(screen.getByRole('heading', { name: 'CalcApp' })).toBeInTheDocument()
   })
 
