@@ -11,17 +11,17 @@ items:
     derives_from:
     - GAP-03
   acceptance_criteria: reqs.md holds one REQ per user-facing capability, each with Given/When/Then acceptance criteria; existing tests map to them.
-  status: done
+  status: delivered
   requires_review: false
-  delivered_at: null
+  delivered_at: '2026-12-10T13:41:11Z'
   completed_at: '2026-12-10T13:37:36Z'
   origin: collect
   origin_ref: README.md
   git:
     branch: gse/sprint-01/docs/capture-requirements
-    branch_status: planned
+    branch_status: deleted
     worktree: null
-    worktree_status: null
+    worktree_status: removed
     last_commit: null
     uncommitted_changes: 0
   github_issue: null
@@ -33,7 +33,7 @@ items:
     code_coverage: null
     summary: null
   created: '2026-12-10T11:05:00Z'
-  updated: '2026-12-10T13:39:58Z'
+  updated: '2026-12-10T13:41:11Z'
   review_findings_fixed: 6
 - id: TASK-001
   title: Fix the open MEDIUM review findings (RVW-3..RVW-6)
@@ -48,17 +48,17 @@ items:
     derives_from:
     - GAP-01
   acceptance_criteria: Each of RVW-3..RVW-6 is fixed with a regression test; npm run test:run and npm run lint pass.
-  status: done
+  status: delivered
   requires_review: true
-  delivered_at: null
+  delivered_at: '2026-12-10T13:41:11Z'
   completed_at: '2026-12-10T13:37:36Z'
   origin: collect
   origin_ref: docs/review.md
   git:
     branch: gse/sprint-01/feat/review-findings
-    branch_status: active
+    branch_status: deleted
     worktree: .worktrees/sprint-01-feat-review-findings
-    worktree_status: active
+    worktree_status: removed
     last_commit: null
     uncommitted_changes: 0
   github_issue: null
@@ -70,7 +70,7 @@ items:
     code_coverage: null
     summary: 49/49 tests pass; lint clean
   created: '2026-12-10T11:05:00Z'
-  updated: '2026-12-10T13:39:58Z'
+  updated: '2026-12-10T13:41:11Z'
   review_findings_fixed: 7
 - id: TASK-002
   title: Measure code coverage and record a test-strategy baseline
@@ -84,17 +84,17 @@ items:
     derives_from:
     - GAP-02
   acceptance_criteria: Coverage report generated; statement coverage >= 60% or the shortfall documented; every src/*.ts(x) file accounted for.
-  status: done
+  status: delivered
   requires_review: false
-  delivered_at: null
+  delivered_at: '2026-12-10T13:41:11Z'
   completed_at: '2026-12-10T13:37:36Z'
   origin: collect
   origin_ref: null
   git:
     branch: gse/sprint-01/test/coverage-baseline
-    branch_status: active
+    branch_status: deleted
     worktree: .worktrees/sprint-01-test-coverage-baseline
-    worktree_status: active
+    worktree_status: removed
     last_commit: null
     uncommitted_changes: 0
   github_issue: null
@@ -106,7 +106,7 @@ items:
     code_coverage: 97.29
     summary: coverage baseline 97.29% (pre-sprint base; released figure measured post-merge)
   created: '2026-12-10T11:05:00Z'
-  updated: '2026-12-10T13:39:58Z'
+  updated: '2026-12-10T13:41:11Z'
   review_findings_fixed: 5
 - id: TASK-004
   title: Triage the open LOW review findings (RVW-7..RVW-12)
@@ -158,17 +158,17 @@ items:
     - DES-002
     - DEC-004
   acceptance_criteria: Given 42.50 Food and 7.50 Food this month, when I open the dashboard, then the Food total is 50.00 EUR; last month's expenses are excluded; a category with no spend is not shown. npm run test:run and npm run lint pass.
-  status: done
+  status: delivered
   requires_review: true
-  delivered_at: null
+  delivered_at: '2026-12-10T13:41:11Z'
   completed_at: '2026-12-10T13:37:36Z'
   origin: plan
   origin_ref: REQ-001
   git:
     branch: gse/sprint-01/feat/category-totals
-    branch_status: active
+    branch_status: deleted
     worktree: .worktrees/sprint-01-feat-category-totals
-    worktree_status: active
+    worktree_status: removed
     last_commit: null
     uncommitted_changes: 0
   github_issue: null
@@ -180,5 +180,5 @@ items:
     code_coverage: null
     summary: 48/48 tests pass; lint clean
   created: '2026-12-10T11:35:00Z'
-  updated: '2026-12-10T13:39:58Z'
+  updated: '2026-12-10T13:41:11Z'
   review_findings_fixed: 15

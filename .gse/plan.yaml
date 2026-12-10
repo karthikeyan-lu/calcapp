@@ -7,7 +7,7 @@ version: 1
 id: "PLN-001"                             # PLN-NNN — artefact ID for traceability
 sprint: 1                                 # Sprint number (integer, 1+)
 mode: full                                # full | lightweight (micro has no plan.yaml)
-status: active                            # active | completed | abandoned — set to active after the plan Gate
+status: completed                        # active | completed | abandoned — set at DELIVER
 goal: "Close v0.1 quality debt and capture requirements: formalise CalcApp requirements, fix the four MEDIUM review findings, and baseline test coverage."
 
 tasks:
@@ -79,4 +79,4 @@ coherence:
 risks: []
 
 created: "2026-12-10T11:10:00Z"
-updated: "2026-12-10T11:10:00Z"
+updated: "2026-12-10T13:41:40Z"
