@@ -15,3 +15,15 @@ body {
   margin: 0 auto;
   padding: 2rem 1rem;
 }
+
+/* Category breakdown: category left, amount right-aligned for vertical scanability (RVW-031). */
+.category-total {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  max-width: 20rem;
+}
+
+.category-total .amount {
+  font-variant-numeric: tabular-nums;
+}

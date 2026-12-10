@@ -1,4 +1,4 @@
-import { isCategory } from './expense'
+import { isCategory, isIsoDate } from './expense'
 import type { ExpenseDraft } from './expense'
 
 export const STORAGE_KEY = 'calcapp.expenses'
@@ -8,9 +8,10 @@ export const STORAGE_KEY = 'calcapp.expenses'
 // guard mirrors the write contract rather than inventing a stricter one.
 export type Expense = ExpenseDraft & { id?: string }
 
-// Mirrors the rules validateExpense applies on the way in. The dashboard spreads,
-// sorts and formats whatever comes back, so a row it cannot handle is dropped
-// instead of being passed on to crash the render.
+// Mirrors the rules validateExpense applies on the way in — same category rule and
+// the same shared isIsoDate date rule (RVW-015). The dashboard spreads, sorts and
+// formats whatever comes back, so a row it cannot handle is dropped instead of
+// being passed on to crash the render.
 function isStoredExpense(value: unknown): value is Expense {
   if (typeof value !== 'object' || value === null) return false
 
@@ -22,17 +23,30 @@ function isStoredExpense(value: unknown): value is Expense {
     Number.isFinite(expense.amount) &&
     expense.amount > 0 &&
     isCategory(expense.category) &&
-    typeof expense.date === 'string' &&
-    expense.date.trim() !== ''
+    isIsoDate(expense.date)
   )
 }
 
-export function saveExpenses(expenses: readonly ExpenseDraft[]): void {
-  localStorage.setItem(STORAGE_KEY, JSON.stringify(expenses))
+// RVW-5 + RVW-014/036: storage can be unavailable (quota exceeded, private mode,
+// blocked cookies). The operation must not throw AND must not pretend success:
+// it returns whether the write actually happened, so the caller can tell the user
+// instead of silently losing the expense.
+export function saveExpenses(expenses: readonly ExpenseDraft[]): boolean {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(expenses))
+    return true
+  } catch {
+    return false
+  }
 }
 
 export function loadExpenses(): Expense[] {
-  const raw = localStorage.getItem(STORAGE_KEY)
+  let raw: string | null
+  try {
+    raw = localStorage.getItem(STORAGE_KEY)
+  } catch {
+    return []
+  }
   if (raw === null) return []
 
   let parsed: unknown

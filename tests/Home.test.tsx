@@ -12,6 +12,13 @@ function renderDashboard() {
   return render(<RouterProvider router={router} />)
 }
 
+// The dashboard has a "By category" block and the expense list side by side; queries
+// about the list are scoped to its region so they do not match the breakdown. The
+// region's accessible name comes from its heading "Expenses (newest first)".
+function expenseList() {
+  return screen.getByRole('region', { name: /expenses/i })
+}
+
 describe('dashboard', () => {
   beforeEach(() => {
     // Freeze the clock so "this month" is always November 2026.
@@ -32,7 +39,7 @@ describe('dashboard', () => {
 
     renderDashboard()
 
-    const items = screen.getAllByRole('listitem')
+    const items = within(expenseList()).getAllByRole('listitem')
     expect(items).toHaveLength(2)
     expect(items[0]).toHaveTextContent('42.50 €')
     expect(items[0]).toHaveTextContent('Food')
@@ -61,12 +68,14 @@ describe('dashboard', () => {
 
     renderDashboard()
 
-    fireEvent.click(within(screen.getByText(/Food/)).getByRole('button', { name: 'Delete' }))
+    fireEvent.click(within(within(expenseList()).getByText(/Food/)).getByRole('button', { name: /^delete /i }))
 
-    const items = screen.getAllByRole('listitem')
+    const items = within(expenseList()).getAllByRole('listitem')
     expect(items).toHaveLength(1)
     expect(items[0]).toHaveTextContent('Transport')
-    expect(screen.queryByText(/Food/)).not.toBeInTheDocument()
+    expect(within(expenseList()).queryByText(/Food/)).not.toBeInTheDocument()
+    // RVW-035: the breakdown must reflect the deletion too — no Food spend this month.
+    expect(screen.queryByRole('region', { name: /by category/i })).not.toBeInTheDocument()
     expect(screen.getByText('Total: 0.00 €')).toBeInTheDocument()
     expect(loadExpenses()).toEqual([stored[0]])
   })
@@ -81,10 +90,24 @@ describe('dashboard', () => {
 
     renderDashboard()
 
-    fireEvent.click(within(screen.getByText(/Food/)).getByRole('button', { name: 'Delete' }))
+    fireEvent.click(within(within(expenseList()).getByText(/Food/)).getByRole('button', { name: /^delete /i }))
 
-    expect(screen.getAllByRole('listitem')).toHaveLength(2)
+    expect(within(expenseList()).getAllByRole('listitem')).toHaveLength(2)
     expect(screen.getByText('Total: 42.50 €')).toBeInTheDocument()
     expect(loadExpenses()).toEqual(stored)
+  })
+
+  // RVW-024: a stored row with no id is a realistic input (saveExpenses accepts bare
+  // drafts); Delete on it must be ignored, not crash, and the row must still render.
+  it('ignores a Delete click on a row that carries no id', () => {
+    saveExpenses([{ amount: 7.5, category: 'Transport', date: '2026-11-05' }])
+    vi.spyOn(window, 'confirm').mockReturnValue(true)
+
+    renderDashboard()
+
+    fireEvent.click(within(expenseList()).getByRole('button', { name: /^delete /i }))
+
+    expect(within(expenseList()).getAllByRole('listitem')).toHaveLength(1)
+    expect(loadExpenses()).toEqual([{ amount: 7.5, category: 'Transport', date: '2026-11-05' }])
   })
 })
