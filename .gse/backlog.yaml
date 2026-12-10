@@ -11,7 +11,7 @@ items:
     derives_from:
     - GAP-04
   acceptance_criteria: Every LOW finding has an explicit decision (fixed or accepted-as-is) recorded in the review artefact.
-  status: planned
+  status: review
   requires_review: false
   delivered_at: null
   completed_at: null
@@ -19,19 +19,19 @@ items:
   origin_ref: docs/review.md
   git:
     branch: gse/sprint-02/feat/triage-low-findings
-    branch_status: planned
-    worktree: null
-    worktree_status: null
+    branch_status: active
+    worktree: .worktrees/sprint-02-feat-triage-low-findings
+    worktree_status: active
     last_commit: null
     uncommitted_changes: 0
   github_issue: null
   test_evidence:
-    status: absent
+    status: pass
     campaign_ref: null
-    timestamp: null
-    pass_rate: null
+    timestamp: '2026-12-10T14:00:00Z'
+    pass_rate: 100
     code_coverage: null
-    summary: null
+    summary: 66/66 tests pass; lint clean
   created: '2026-12-10T11:05:00Z'
   updated: '2026-12-10T13:51:06Z'
 - id: TASK-006
@@ -49,7 +49,7 @@ items:
     derives_from:
     - DEC-005
   acceptance_criteria: Edit, filter and CSV export implemented per their REQs with acceptance tests; REQ-102/104 verified.
-  status: planned
+  status: review
   requires_review: true
   delivered_at: null
   completed_at: null
@@ -57,18 +57,18 @@ items:
   origin_ref: docs/sprints/sprint-01/compound.md
   git:
     branch: gse/sprint-02/feat/deferred-v0-2-features
-    branch_status: planned
-    worktree: null
-    worktree_status: null
+    branch_status: active
+    worktree: .worktrees/sprint-02-feat-deferred-v0-2-features
+    worktree_status: active
     last_commit: null
     uncommitted_changes: 0
   github_issue: null
   test_evidence:
-    status: absent
-    campaign_ref: null
-    timestamp: null
-    pass_rate: null
+    status: pass
+    campaign_ref: docs/sprints/sprint-02/test-reports/campaign-2026-12-10-TASK-006.md
+    timestamp: '2026-12-10T13:55:00Z'
+    pass_rate: 100
     code_coverage: null
-    summary: null
+    summary: 78/78 tests pass; lint clean
   created: '2026-12-10T13:45:00Z'
   updated: '2026-12-10T13:51:06Z'

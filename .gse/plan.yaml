@@ -39,7 +39,7 @@ workflow:
   - activity: plan
     completed_at: '2026-12-10T13:51:06Z'
     notes: sprint 2 planned — 2 tasks, 6 pts (TASK-006, TASK-004)
-  active: reqs
+  active: review
   pending:
   - design
   - preview

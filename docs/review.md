@@ -14,12 +14,12 @@ unvalidated, tests that prove nothing.
 | RVW-4 | MEDIUM | `src/expense.ts` | fix now | fixed — TASK-001 |
 | RVW-5 | MEDIUM | `src/storage.ts` | fix now | fixed — TASK-001 |
 | RVW-6 | MEDIUM | `src/pages/AddExpense.tsx` | fix now | fixed — TASK-001 |
-| RVW-7 | MEDIUM | `tests/storage.test.ts` | later | open |
-| RVW-8 | LOW | `tests/money.test.ts` | later | open |
-| RVW-9 | LOW | `tests/App.test.tsx` | later | open |
-| RVW-10 | LOW | `tests/AddExpense.test.tsx` | later | open |
-| RVW-11 | LOW | `src/App.tsx` | later | open |
-| RVW-12 | LOW | `tests/Home.test.tsx` | later | open |
+| RVW-7 | MEDIUM | `tests/storage.test.ts` | triaged sprint 2 | resolved — sprint-1 (RVW-1 fix) already added wrong-shape/parse-error storage tests |
+| RVW-8 | LOW | `tests/money.test.ts` | triaged sprint 2 | fixed — removed the tautological `not.toMatch` case (TASK-004) |
+| RVW-9 | LOW | `tests/App.test.tsx` | triaged sprint 2 | fixed — first case uses the memory-router helper (TASK-004) |
+| RVW-10 | LOW | `tests/AddExpense.test.tsx` | triaged sprint 2 | fixed — now also asserts the dashboard list (TASK-004) |
+| RVW-11 | LOW | `src/App.tsx` | triaged sprint 2 | fixed — added an `errorElement` (TASK-004) |
+| RVW-12 | LOW | `tests/Home.test.tsx` | triaged sprint 2 | fixed — imports the `Expense` type (TASK-004) |
 | RVW-13 | LOW | `src/storage.ts` | refuse — missing trailing newline is cosmetic; a formatter can handle it later, not worth a review cycle | refused |
 
 Only the two HIGH findings are fixed in this cycle; everything marked `later` stays
