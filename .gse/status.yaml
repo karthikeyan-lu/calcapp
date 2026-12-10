@@ -3,8 +3,8 @@
 # Schema aligned with current spec (see VERSION file at repository root)
 
 gse_version: "0.93.7"                  # filled by /gse:hug from VERSION registry at project init
-current_sprint: 1                      # 0 = pre-first-sprint baseline; PLAN promoted to 1
-current_phase: LC03                    # LC00 | LC01 | LC02 | LC03
+current_sprint: 2                      # sprint 2 (opened by /gse:plan --strategic)
+current_phase: LC01                    # LC00 | LC01 | LC02 | LC03
 
 # Session pause state (set by /gse:pause, cleared by /gse:resume)
 session_paused: false                  # true between /gse:pause and /gse:resume
@@ -95,33 +95,19 @@ workflow_observations:
     sprint: 1
     summarized: false
 
-last_activity: "/gse:assess"       # e.g., /gse:produce
-last_activity_timestamp: "2026-12-10T13:48:08Z"
+last_activity: "/gse:plan"       # e.g., /gse:produce
+last_activity_timestamp: "2026-12-10T13:51:29Z"
 
 # Per-activity completion history (appended by orchestrator at each transition).
 # Authoritative source for `workflow.completed[*].completed_at` in `.gse/plan.yaml`.
 # Scoped to the current sprint — reset when `/gse:plan --strategic` creates a new sprint.
-activity_history:
-  - activity: /gse:collect
-    completed_at: "2026-12-10T13:47:59Z"
-    sprint: 2
-    notes: "sprint-2 inventory — 84 project files, v0.2 on main"
-  - activity: /gse:assess
-    completed_at: "2026-12-10T13:48:08Z"
-    sprint: 2
-    notes: "gap analysis — 6/10 goals covered; pool (TASK-004, TASK-006) covers the gaps"
+activity_history: []                   # reset for sprint 2
 
 # Stale sprint detection (complexity/session-based, not calendar-based)
 sessions_without_progress: 0
-task_status_snapshot:
-  TASK-004: open
-  TASK-006: open
-  TASK-004: open
-  TASK-003: planned
-  TASK-001: planned
-  TASK-002: planned
-  TASK-004: open
-  TASK-005: planned  # map TASK-id -> status at the end of the last /gse:go or /gse:resume
+task_status_snapshot:                  # map TASK-id -> status at the end of the last /gse:go or /gse:resume
+  TASK-004: planned
+  TASK-006: planned
 
 # Review findings counter (used by hooks)
 review_findings_open: 0
