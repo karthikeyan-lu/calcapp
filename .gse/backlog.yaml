@@ -11,17 +11,17 @@ items:
     derives_from:
     - GAP-04
   acceptance_criteria: Every LOW finding has an explicit decision (fixed or accepted-as-is) recorded in the review artefact.
-  status: done
+  status: delivered
   requires_review: false
-  delivered_at: null
+  delivered_at: '2026-12-10T14:15:00Z'
   completed_at: '2026-12-10T14:05:04Z'
   origin: collect
   origin_ref: docs/review.md
   git:
     branch: gse/sprint-02/feat/triage-low-findings
-    branch_status: active
+    branch_status: deleted
     worktree: .worktrees/sprint-02-feat-triage-low-findings
-    worktree_status: active
+    worktree_status: removed
     last_commit: null
     uncommitted_changes: 0
   github_issue: null
@@ -50,17 +50,17 @@ items:
     derives_from:
     - DEC-005
   acceptance_criteria: Edit, filter and CSV export implemented per their REQs with acceptance tests; REQ-102/104 verified.
-  status: done
+  status: delivered
   requires_review: true
-  delivered_at: null
+  delivered_at: '2026-12-10T14:15:00Z'
   completed_at: '2026-12-10T14:05:04Z'
   origin: collect
   origin_ref: docs/sprints/sprint-01/compound.md
   git:
     branch: gse/sprint-02/feat/deferred-v0-2-features
-    branch_status: active
+    branch_status: deleted
     worktree: .worktrees/sprint-02-feat-deferred-v0-2-features
-    worktree_status: active
+    worktree_status: removed
     last_commit: null
     uncommitted_changes: 0
   github_issue: null
