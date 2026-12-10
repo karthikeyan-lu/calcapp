@@ -3,12 +3,12 @@
 # Schema aligned with current spec (see VERSION file at repository root)
 
 gse_version: "0.93.7"                  # filled by /gse:hug from VERSION registry at project init
-current_sprint: 0                      # 0 = pre-first-sprint baseline (just after /gse:hug); PLAN promotes to 1 (first GSE-managed sprint) — see go.md Adopt Step 5 — Set baseline
+current_sprint: 1                      # 0 = pre-first-sprint baseline; PLAN promoted to 1
 current_phase: LC01                    # LC00 | LC01 | LC02 | LC03
 
 # Session pause state (set by /gse:pause, cleared by /gse:resume)
-session_paused: false                  # true between /gse:pause and /gse:resume
-pause_checkpoint: ""                   # filename of the active checkpoint (e.g., checkpoint-2026-04-21-1430.yaml)
+session_paused: true                   # true between /gse:pause and /gse:resume
+pause_checkpoint: "checkpoint-2026-12-10-1102.yaml"  # filename of the active checkpoint
 # plan_status removed in v0.20.1 — use .gse/plan.yaml `status` field instead
 # (active | completed | abandoned). Fallback file-existence check for pre-v0.20 projects.
 
@@ -33,7 +33,7 @@ health:
 # Incremented: Gate decision accepted without modification, single-word confirmation of artefact
 # Reset to 0: user selects Discuss, asks why, modifies proposal, rejects option, or checkpoint triggers
 # Writes go through tools/counters.py (incr/reset) — never hand-edit (see counters_last_write below)
-consecutive_acceptances: 0             # primary counter — triggers pushback at threshold (beginner=3, intermediate=5, expert=8)
+consecutive_acceptances: 2             # primary counter — triggers pushback at threshold (beginner=3, intermediate=5, expert=8)
 pushback_dismissed: 0                  # times user chose "Everything looks good" — if >=2, suppress for rest of sprint
 
 # P16 root-cause discipline — see spec P16 "Root-Cause Discipline before patching" for rules
@@ -45,7 +45,7 @@ fix_attempts_on_current_symptom: 0     # triggers devil-advocate escalation at t
 # Deterministic integrity-counter ledger (P15/P16) — stamped by tools/counters.py on every
 # incr/reset of the three counters above. `counters.py health` compares it against
 # activity_history to flag >= 5 transitions without any counter write (backstop, run at go/resume).
-counters_last_write: ""                # ISO 8601 — last integrity-counter write by counters.py
+counters_last_write: "2026-12-10T11:01:59.067640Z"                # ISO 8601 — last integrity-counter write by counters.py
 
 # P6 scope reconciliation — recorded at start of creator activities (produce, task)
 # Used at closure to compute `git diff --name-status <sha>..HEAD` and detect scope drift
@@ -81,13 +81,13 @@ profile_drift_signals: {}              # map of { dimension → { observations: 
 # the ledger bounded in size while preserving historical signal.
 workflow_observations: []              # list of { axis, moment, observation, evidence, severity, timestamp, sprint, summarized: bool }
 
-last_activity: "/gse:go (adopt)"       # e.g., /gse:produce
-last_activity_timestamp: "2026-12-10T10:55:51Z"  # ISO 8601 timestamp
+last_activity: "/gse:plan"       # e.g., /gse:produce
+last_activity_timestamp: "2026-12-10T11:01:59Z"  # ISO 8601 timestamp
 
 # Per-activity completion history (appended by orchestrator at each transition).
 # Authoritative source for `workflow.completed[*].completed_at` in `.gse/plan.yaml`.
 # Scoped to the current sprint — reset when `/gse:plan --strategic` creates a new sprint.
-activity_history: []                   # list of { activity, completed_at, sprint, notes }
+activity_history: []                   # list of { activity, completed_at, sprint, notes } — reset for the new sprint
 
 # Stale sprint detection (complexity/session-based, not calendar-based)
 sessions_without_progress: 0           # incremented each /gse:go or /gse:resume with no TASK status change

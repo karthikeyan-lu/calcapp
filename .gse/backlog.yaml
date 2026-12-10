@@ -3,52 +3,143 @@
 # Items are either in the pool (sprint: null) or assigned to a sprint.
 # Git state is tracked per-TASK — no separate worktree tracking file.
 
-items: []
-  # list of:
-  # - id: TASK-NNN                       # Unique, never recycled
-  #   title: ""                          # Short one-line title
-  #   description: ""                    # Optional longer description (distinct from title)
-  #   artefact_type: code                # code | requirement | design | test | doc | config | import | spike
-  #   sprint: null                       # null = pool (unplanned), integer = assigned to sprint
-  #   priority: must                     # must | should | could
-  #   complexity: null                   # integer points (P10 unit), null if unestimated
-  #   traces:
-  #     implements: []                   # requirements this task implements [REQ-NNN, ...]
-  #     derives_from: []                 # design/intent this derives from [DES-NNN, INT-NNN, ...]
-  #   acceptance_criteria: ""            # User-visible success definition
-  #   status: open                       # open | planned | in-progress | review | reviewed | fixing | done | delivered | deferred
-  #                                      # `review`   : produced, awaiting /gse:review
-  #                                      # `reviewed` : reviewed clean (no HIGH/MEDIUM findings) — ready to merge
-  #                                      # `done`     : reviewed + fixed (FIX applied) — ready to merge
-  #                                      # `delivered`: merged by /gse:deliver
-  #   requires_review: true              # set false for complexity <= 1 OR --no-review OR spikes
-  #   delivered_at: null                 # ISO 8601 timestamp, set by /gse:deliver Step 5 — Cleanup
-  #   completed_at: null                 # ISO 8601 timestamp, set when status → done or reviewed (terminal pre-merge states)
-  #   origin: user                       # plan | review | collect | user | import | ad-hoc | advisor
-  #                                      # `advisor`: a ticket left by an external advisor (trainer, mentor, expert)
-  #                                      # as a GitHub issue labelled `gse-advisor` — studied in /gse:plan --strategic Step 0.4
-  #   origin_ref: null                   # Reference to originating artefact (advisor: the issue URL)
-  #   git:
-  #     branch: null                     # e.g., gse/sprint-01/feat/auth
-  #     branch_status: null              # null | planned | active | merged | deleted
-  #     worktree: null                   # e.g., .worktrees/sprint-01-feat-auth
-  #     worktree_status: null            # null | active | removed
-  #     last_commit: null                # ISO 8601 timestamp
-  #     uncommitted_changes: 0
-  #   github_issue: null                 # GitHub issue number, null if not enabled (top-level, not nested in traces)
-  #   # --- artefact_type: spike extensions ---
-  #   question: null                     # spike-specific: the technical question to answer
-  #   complexity_cap: null               # spike-specific: integer cap (max 3 per spec §12.3 — Unified Backlog spike rules)
-  #   deliverable: true                  # false for spikes (cannot be merged to main)
-  #   outcome: null                      # spike-specific: pending | yes | no | partial (after completion)
-  #   # Test evidence — written by /gse:produce and /gse:tests --run,
-  #   # read by /gse:review guardrail and /gse:deliver.
-  #   test_evidence:
-  #     status: absent                   # absent | pass | fail | skipped
-  #     campaign_ref: null               # path to test-reports/campaign-*.md
-  #     timestamp: null                  # ISO 8601 of last run
-  #     pass_rate: null                  # % of tests passing (0-100)
-  #     code_coverage: null              # % line coverage (0-100)
-  #     summary: null                    # human-readable one-liner
-  #   created: ""                        # ISO 8601 timestamp
-  #   updated: ""                        # ISO 8601 timestamp
+items:
+  - id: TASK-003
+    title: "Capture CalcApp v0.1 requirements as traceable REQs"
+    description: "Turn the README/docs/plan.md prose into formal requirements (REQ-) with testable acceptance criteria."
+    artefact_type: requirement
+    sprint: 1
+    priority: should
+    complexity: 3
+    traces:
+      implements: []
+      derives_from: [GAP-03]
+    acceptance_criteria: "reqs.md holds one REQ per user-facing capability, each with Given/When/Then acceptance criteria; existing tests map to them."
+    status: planned
+    requires_review: false
+    delivered_at: null
+    completed_at: null
+    origin: collect
+    origin_ref: "README.md"
+    git:
+      branch: "gse/sprint-01/docs/capture-requirements"
+      branch_status: planned
+      worktree: null
+      worktree_status: null
+      last_commit: null
+      uncommitted_changes: 0
+    github_issue: null
+    test_evidence:
+      status: absent
+      campaign_ref: null
+      timestamp: null
+      pass_rate: null
+      code_coverage: null
+      summary: null
+    created: "2026-12-10T11:05:00Z"
+    updated: "2026-12-10T11:10:00Z"
+
+  - id: TASK-001
+    title: "Fix the open MEDIUM review findings (RVW-3..RVW-6)"
+    description: "Resolve the four MEDIUM findings left open by the v0.1 review in docs/review.md."
+    artefact_type: code
+    sprint: 1
+    priority: must
+    complexity: 3
+    traces:
+      implements: []
+      derives_from: [GAP-01]
+    acceptance_criteria: "Each of RVW-3..RVW-6 is fixed with a regression test; npm run test:run and npm run lint pass."
+    status: planned
+    requires_review: true
+    delivered_at: null
+    completed_at: null
+    origin: collect
+    origin_ref: "docs/review.md"
+    git:
+      branch: "gse/sprint-01/feat/review-findings"
+      branch_status: planned
+      worktree: null
+      worktree_status: null
+      last_commit: null
+      uncommitted_changes: 0
+    github_issue: null
+    test_evidence:
+      status: absent
+      campaign_ref: null
+      timestamp: null
+      pass_rate: null
+      code_coverage: null
+      summary: null
+    created: "2026-12-10T11:05:00Z"
+    updated: "2026-12-10T11:10:00Z"
+
+  - id: TASK-002
+    title: "Measure code coverage and record a test-strategy baseline"
+    description: "Run npm run test:coverage and record statement/line coverage; identify source files absent from the coverage table."
+    artefact_type: test
+    sprint: 1
+    priority: should
+    complexity: 1
+    traces:
+      implements: []
+      derives_from: [GAP-02]
+    acceptance_criteria: "Coverage report generated; statement coverage >= 60% or the shortfall documented; every src/*.ts(x) file accounted for."
+    status: planned
+    requires_review: false
+    delivered_at: null
+    completed_at: null
+    origin: collect
+    origin_ref: null
+    git:
+      branch: "gse/sprint-01/test/coverage-baseline"
+      branch_status: planned
+      worktree: null
+      worktree_status: null
+      last_commit: null
+      uncommitted_changes: 0
+    github_issue: null
+    test_evidence:
+      status: absent
+      campaign_ref: null
+      timestamp: null
+      pass_rate: null
+      code_coverage: null
+      summary: null
+    created: "2026-12-10T11:05:00Z"
+    updated: "2026-12-10T11:10:00Z"
+
+  - id: TASK-004
+    title: "Triage the open LOW review findings (RVW-7..RVW-12)"
+    description: "Decide, per LOW finding, to fix / accept-as-is / defer, and record the decision."
+    artefact_type: code
+    sprint: null
+    priority: could
+    complexity: null
+    traces:
+      implements: []
+      derives_from: [GAP-04]
+    acceptance_criteria: "Every LOW finding has an explicit decision (fixed or accepted-as-is) recorded in the review artefact."
+    status: open
+    requires_review: false
+    delivered_at: null
+    completed_at: null
+    origin: collect
+    origin_ref: "docs/review.md"
+    git:
+      branch: null
+      branch_status: null
+      worktree: null
+      worktree_status: null
+      last_commit: null
+      uncommitted_changes: 0
+    github_issue: null
+    test_evidence:
+      status: absent
+      campaign_ref: null
+      timestamp: null
+      pass_rate: null
+      code_coverage: null
+      summary: null
+    created: "2026-12-10T11:05:00Z"
+    updated: "2026-12-10T11:10:00Z"

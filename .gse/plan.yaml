@@ -1,0 +1,56 @@
+# GSE-One Sprint Plan
+# Created by /gse:plan --strategic. Maintained by orchestrator throughout sprint.
+# Target: .gse/plan.yaml
+# This is the AUTHORITATIVE schema — plan.md and spec reference this template.
+
+version: 1
+id: "PLN-001"                             # PLN-NNN — artefact ID for traceability
+sprint: 1                                 # Sprint number (integer, 1+)
+mode: full                                # full | lightweight (micro has no plan.yaml)
+status: active                            # active | completed | abandoned — set to active after the plan Gate
+goal: "Close v0.1 quality debt and capture requirements: formalise CalcApp requirements, fix the four MEDIUM review findings, and baseline test coverage."
+
+tasks:
+  - id: TASK-003
+    order: 1
+    complexity: 3
+    branch: gse/sprint-01/docs/capture-requirements
+  - id: TASK-001
+    order: 2
+    complexity: 3
+    branch: gse/sprint-01/feat/review-findings
+  - id: TASK-002
+    order: 3
+    complexity: 1
+    branch: gse/sprint-01/test/coverage-baseline
+
+budget:
+  total: 10                               # from config.yaml complexity.budget_per_sprint
+  consumed: 0                             # sum of completed task complexity
+  remaining: 10                           # total - consumed
+
+workflow:
+  expected: [collect, assess, plan, reqs, design, preview, tests, produce, review, deliver]
+  completed:
+    - activity: collect
+      completed_at: "2026-12-10T10:59:38Z"
+      notes: "adopt inventory — 40 project files, 0 GSE-tracked artefacts"
+    - activity: assess
+      completed_at: "2026-12-10T11:00:21Z"
+      notes: "gap analysis — 4 candidate tasks created in pool (GAP-01..04)"
+    - activity: plan
+      completed_at: "2026-12-10T11:10:00Z"
+      notes: "sprint 1 planned — 3 tasks, 7 pts (TASK-003, TASK-001, TASK-002)"
+  active: reqs
+  pending: [design, preview, tests, produce, review, deliver]
+  skipped: []
+
+coherence:
+  last_evaluated: "2026-12-10T11:10:00Z"
+  scope_changes: []
+  alerts: []
+
+risks: []
+
+created: "2026-12-10T11:10:00Z"
+updated: "2026-12-10T11:10:00Z"
