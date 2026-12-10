@@ -223,3 +223,27 @@ Each DEC-NNN entry follows this canonical structure — the single DEC format; a
   - derives_from: [RVW-008, RVW-076, RVW-092]
 - **Status:** accepted
 - **Decided by:** user
+
+### DEC-009 — Add `@testing-library/user-event` to verify REQ-102 (keyboard-only)
+
+- **Sprint:** 3
+- **Type:** architectural
+- **Tier:** Gate
+- **Date:** 2026-12-10
+- **Activity:** /gse:produce (TASK-008)
+- **Branch:** gse/sprint-03/test/nfr-verification
+- **Decision:** Add `@testing-library/user-event` as a **dev** dependency so REQ-102's keyboard-only operability is verified as specified.
+- **Context:** REQ-102 (keyboard operability) names `userEvent.tab`/`type`/`keyboard` as its measurement, but the package was not installed; the keyboard test cannot be written faithfully without it. Adding a dependency is always Gate (config `decisions.always_gate`).
+- **Options considered:** Add the user-event dev dependency (recommended) · No new dependency — fireEvent/focus approach · Defer REQ-102, do only REQ-104
+- **Chosen:** Add the user-event dev dependency
+- **Excluded alternative:** A `fireEvent`-only focus test — available but rejected: it cannot simulate real Tab traversal, so it would satisfy REQ-102 in name only (the weaker path under-states the risk).
+- **Rationale:** matches REQ-102's own measurement; dev-only (not shipped); ~1 pt, within the sprint-3 budget (3/10).
+- **Consequence horizon:**
+  - **Now:** one dev dependency added; `package-lock.json` updated
+  - **3 months:** tests assert genuine keyboard interaction; small dev-only supply-chain surface
+  - **1 year:** standard Testing Library companion; low maintenance
+- **Reversibility:** Low cost — remove the dependency and the test
+- **Traces:**
+  - derives_from: [REQ-102, TST-016]
+- **Status:** accepted
+- **Decided by:** user
