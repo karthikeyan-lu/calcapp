@@ -31,7 +31,7 @@ function isStoredExpense(value: unknown): value is Expense {
 // blocked cookies). The operation must not throw AND must not pretend success:
 // it returns whether the write actually happened, so the caller can tell the user
 // instead of silently losing the expense.
-export function saveExpenses(expenses: readonly ExpenseDraft[]): boolean {
+export function saveExpenses(expenses: readonly Expense[]): boolean {
   try {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(expenses))
     return true
