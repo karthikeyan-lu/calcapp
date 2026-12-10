@@ -40,7 +40,7 @@ gse:
   1. Given expenses 42.50 Food and 7.50 Food dated this month, when I open the dashboard, then the Food total is 50.00 €
   2. Given an expense dated last month, when I open the dashboard, then it is not counted in this month's per-category totals
   3. Given no expense in a category this month, when I open the dashboard, then that category is not shown in the breakdown
-- **Traces:** derives_from (TASK-003) | tested_by (—) | supersedes (—) | superseded_by (—)
+- **Traces:** derives_from (TASK-003) | tested_by (TST-001, TST-002, TST-003, TST-004, TST-005, TST-006) | supersedes (—) | superseded_by (—)
 
 ### REQ-002 — Edit an existing expense
 
@@ -78,6 +78,8 @@ gse:
 
 ### REQ-004 — Export expenses to CSV
 
+> **When implemented (RVW-028):** neutralize spreadsheet formula injection — prefix cells that begin with `=` `+` `-` `@` so Excel/Sheets cannot evaluate them.
+
 - **Feature:** expense-export
 - **Status:** draft
 - **Since:** sprint 1
@@ -107,7 +109,7 @@ gse:
 - **Target:** < 200 ms for 1,000 expenses (derivation cost)
 - **Measurement:** automated timing of `totalsByCategory` over 1,000 seeded expenses (TST-004); the jsdom dashboard render is logged as a non-gating diagnostic (jsdom is not the reference machine)
 - **Priority:** Must
-- **Traces:** derives_from (TASK-003) | tested_by (—) | supersedes (—) | superseded_by (—)
+- **Traces:** derives_from (TASK-003) | tested_by (TST-004) | supersedes (—) | superseded_by (—)
 
 ### REQ-102 — Forms are operable with the keyboard only
 
@@ -135,7 +137,7 @@ gse:
 - **Target:** a missing key, non-array JSON, or rows failing validation, all yield an empty/validated list — no thrown error, no white screen
 - **Measurement:** unit tests feeding `{}`, `"hello"`, `null`, `42` and mixed good/bad rows to `loadExpenses` and rendering the dashboard
 - **Priority:** Must
-- **Traces:** derives_from (TASK-003) | tested_by (—) | supersedes (—) | superseded_by (—)
+- **Traces:** derives_from (TASK-003) | tested_by (tests/storage.test.ts (existing)) | supersedes (—) | superseded_by (—)
 
 ### REQ-104 — CSV export of 1,000 expenses is fast
 
@@ -159,13 +161,13 @@ _None yet._
 
 | Req ID  | Feature         | Since    | Design | Tests | Status | Superseded by |
 |---------|-----------------|----------|--------|-------|--------|---------------|
-| REQ-001 | category-totals | sprint 1 |        |       | draft  | —             |
+| REQ-001 | category-totals | sprint 1 | DES-002 | TST-001..006 | draft  | —             |
 | REQ-002 | expense-edit    | sprint 1 |        |       | draft  | —             |
 | REQ-003 | expense-filter  | sprint 1 |        |       | draft  | —             |
 | REQ-004 | expense-export  | sprint 1 |        |       | draft  | —             |
-| REQ-101 | category-totals | sprint 1 |        |       | draft  | —             |
+| REQ-101 | category-totals | sprint 1 | DES-002 | TST-004 | draft  | —             |
 | REQ-102 | expense-edit    | sprint 1 |        |       | draft  | —             |
-| REQ-103 | expense-list    | sprint 1 |        |       | draft  | —             |
+| REQ-103 | expense-list    | sprint 1 | —       | existing | draft  | —             |
 | REQ-104 | expense-export  | sprint 1 |        |       | draft  | —             |
 
 ## Quality Coverage Matrix

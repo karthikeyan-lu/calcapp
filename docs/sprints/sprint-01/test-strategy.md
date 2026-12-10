@@ -128,7 +128,7 @@ gse:
 |-------------|-------------------|-------------|---------|---------|--------|
 | REQ-001     | TST-001, 002, 003 | TST-005     | TST-006 |         | high   |
 | REQ-101     | TST-004           |             |         |         | medium |
-| REQ-103     | (existing)        | TST-005     |         |         | medium |
+| REQ-103     | (existing)        |             |         |         | medium |
 | DES-002     | TST-001..004      |             |         | TST-007 | medium |
 | DEC-004     |                   |             |         | TST-007 | low    |
 
