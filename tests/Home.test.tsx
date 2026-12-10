@@ -1,10 +1,11 @@
 import { fireEvent, render, screen, within } from '@testing-library/react'
 import { createMemoryRouter, RouterProvider } from 'react-router'
 import { routes } from '../src/App'
-import type { ExpenseDraft } from '../src/expense'
 import { loadExpenses, saveExpenses } from '../src/storage'
+import type { Expense } from '../src/storage'
 
-type StoredExpense = ExpenseDraft & { id: string }
+// RVW-12: reuse the exported Expense type instead of redeclaring the shape.
+type StoredExpense = Expense & { id: string }
 
 function renderDashboard() {
   const router = createMemoryRouter(routes, { initialEntries: ['/'] })
