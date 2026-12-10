@@ -11,6 +11,18 @@ function currentMonth(): string {
   return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}`
 }
 
+const MONTHS = [
+  'January', 'February', 'March', 'April', 'May', 'June',
+  'July', 'August', 'September', 'October', 'November', 'December',
+]
+
+// RVW-021: label the period so the month total is distinguishable from the
+// per-category amounts below it (plain lookup — no Intl, matching src/money.ts).
+function monthLabel(month: string): string {
+  const [year, monthNumber] = month.split('-')
+  return `${MONTHS[Number(monthNumber) - 1]} ${year}`
+}
+
 export default function Home() {
   const [expenses, setExpenses] = useState<Expense[]>(() => loadExpenses())
   const month = currentMonth()
@@ -32,6 +44,7 @@ export default function Home() {
   return (
     <main className="app">
       <h1>CalcApp</h1>
+      <h2>This month — {monthLabel(month)}</h2>
       <p>Total: {formatAmount(total)}</p>
       {breakdown.length > 0 ? (
         <section aria-label="By category">
