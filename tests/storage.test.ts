@@ -68,3 +68,23 @@ describe('saveExpenses and loadExpenses', () => {
     expect(loadExpenses()).toEqual([{ amount: 7.5, category: 'Transport', date: '2026-10-31' }])
   })
 })
+
+// RVW-5 — neither getItem nor setItem was guarded: a storage error in the add flow
+// threw before navigate('/') and lost the expense.
+describe('RVW-5 — storage errors do not throw', () => {
+  it('saveExpenses does not throw when setItem fails', () => {
+    vi.spyOn(Storage.prototype, 'setItem').mockImplementation(() => {
+      throw new Error('QuotaExceededError')
+    })
+
+    expect(() => saveExpenses(expenses)).not.toThrow()
+  })
+
+  it('loadExpenses returns an empty list when getItem fails', () => {
+    vi.spyOn(Storage.prototype, 'getItem').mockImplementation(() => {
+      throw new Error('SecurityError')
+    })
+
+    expect(loadExpenses()).toEqual([])
+  })
+})

@@ -60,3 +60,30 @@ describe('validateExpense', () => {
     if (!result.ok) expect(result.message).toMatch(/amount/i)
   })
 })
+
+// RVW-3 — the date was checked trimmed but returned untrimmed, so " 2026-11-10 "
+// was stored and then silently dropped from the monthly total by date.slice(0, 7).
+describe('RVW-3 — the date is normalised', () => {
+  it('trims the date before returning it', () => {
+    const result = validateExpense({ amount: 42.5, category: 'Food', date: ' 2026-11-10 ' })
+
+    expect(result).toEqual({
+      ok: true,
+      value: { amount: 42.5, category: 'Food', date: '2026-11-10' },
+    })
+  })
+})
+
+// RVW-4 — the date was only checked for emptiness; a non-ISO date reached storage
+// and was silently dropped from the total.
+describe('RVW-4 — the date must be an ISO calendar date', () => {
+  it.each(['10/11/2026', '2026-1-1', '2026/11/10', 'tomorrow'])(
+    'rejects the non-ISO date %j',
+    (date) => {
+      const result = validateExpense({ amount: 42.5, category: 'Food', date })
+
+      expect(result.ok).toBe(false)
+      if (!result.ok) expect(result.field).toBe('date')
+    },
+  )
+})
