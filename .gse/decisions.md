@@ -91,6 +91,7 @@ Each DEC-NNN entry follows this canonical structure — the single DEC format; a
 - **Context:** REQ-002 requires editing; OQ-001 asked where (inline vs dedicated page). Editing was absent in v0.1.
 - **Options considered:** Dedicated `/edit/:id` page · Inline editing in the dashboard row
 - **Chosen:** Dedicated `/edit/:id` page
+- **Excluded alternative:** Inline row editing — not offered: it entangles list and form state and is harder to test/keyboard.
 - **Rationale:** Consistent with the existing `/add` flow, reuses `ExpenseForm` unchanged, is keyboard-navigable and easy to test (mounts the exported `routes`), and gives a shareable URL.
 - **Consequence horizon:**
   - **Now:** one new page component + one route; `ExpenseForm` reused as-is
@@ -115,6 +116,7 @@ Each DEC-NNN entry follows this canonical structure — the single DEC format; a
 - **Context:** REQ-001/003/004 add derived views over the expense list; the architect checklist favours a framework-free domain module when a heavy UI framework is in scope.
 - **Options considered:** Pure `src/selectors.ts` module · Compute inline in the components
 - **Chosen:** Pure `src/selectors.ts` module
+- **Excluded alternative:** Compute the derivations inline in the components — not offered: it couples logic to React and blocks cheap unit tests.
 - **Rationale:** Keeps pages thin and render-free logic unit-testable (including the REQ-101/104 performance measurements), avoids entangling derivations with React state.
 - **Consequence horizon:**
   - **Now:** one new module + its unit tests; small import in Home
@@ -139,6 +141,7 @@ Each DEC-NNN entry follows this canonical structure — the single DEC format; a
 - **Context:** Scope reconciliation of TASK-005 flagged 5 requirements (all `Since: sprint 1`) with no implementing task — the sprint was deliberately scoped to quality debt (TASK-001), requirements capture (TASK-003), a coverage baseline (TASK-002) and one feature (TASK-005).
 - **Options considered:** Accept as deliberate · Amend the requirements (mark deferred) · Revert out-of-scope (not applicable — no additions)
 - **Chosen:** Accept as deliberate
+- **Excluded alternative:** Over-run the sprint budget to build the deferred features now — not offered: it would break the budget cap.
 - **Rationale:** The requirements are correct and approved; they simply are not scheduled this sprint. The sprint goal was quality debt + requirements capture + one feature (TASK-005); with TASK-005 added the budget is fully consumed (10/10), so the remaining v0.2 features are deferred to a successor sprint rather than over-running it.
 - **Consequence horizon:**
   - **Now:** sprint 1 stays coherent (REQ-001 delivered; others planned for a successor sprint)
@@ -162,6 +165,7 @@ Each DEC-NNN entry follows this canonical structure — the single DEC format; a
 - **Context:** FIX implemented the render measurement RVW-018/RVW-044 asked for; it measured ~500 ms under jsdom, failing REQ-101's `< 200 ms`. jsdom is not the "reference machine" the requirement names.
 - **Options considered:** Reclassify the metric · Optimise (virtualise the 1,000-row list) · Mark REQ-101 unmet and defer
 - **Chosen:** Reclassify the metric
+- **Excluded alternative:** Virtualise the 1,000-row list to meet the paint budget — not offered: larger than TASK-005; deferred.
 - **Rationale:** The framework-free derivation (`totalsByCategory`, one O(n) pass) is what is meaningfully measurable here and is verified by TST-004; browser paint depends on the machine and should be checked in a real browser, not jsdom. Optimising would need list virtualisation, larger than TASK-005.
 - **Consequence horizon:**
   - **Now:** REQ-101 verified by the derivation-cost test; jsdom render logged as a diagnostic
@@ -170,5 +174,52 @@ Each DEC-NNN entry follows this canonical structure — the single DEC format; a
 - **Reversibility:** Low cost — restore the paint metric when a browser runner exists
 - **Traces:**
   - derives_from: [REQ-101, RVW-018, RVW-044]
+- **Status:** accepted
+- **Decided by:** user
+
+### DEC-007 — Dashboard defaults to the current month (view scope change)
+
+- **Sprint:** 2
+- **Type:** scope-shaping
+- **Tier:** Gate
+- **Date:** 2026-12-10
+- **Activity:** /gse:produce
+- **Branch:** gse/sprint-02/feat/deferred-v0-2-features
+- **Decision:** The dashboard's list, total, breakdown and export default to the current month (month filter = this month, all categories); older expenses are reachable by clearing the month filter.
+- **Context:** REQ-003 added a month/category filter; the v0.1 dashboard listed all expenses and scoped only the total to the month. A default had to be chosen (RVW-050/077/083).
+- **Options considered:** Default to the current month · Default to All months · No filter (list all, as v0.1)
+- **Chosen:** Default to the current month
+- **Excluded alternative:** Default to "All months" — not offered because it would contradict the v0.1/REQ-001 "this month" total. Recorded here for auditability.
+- **Rationale:** keeps the v0.1 "this month" view at open while the filter exposes any period; the empty state is now filter-aware ("No expenses match this filter" + "Show all months").
+- **Consequence horizon:**
+  - **Now:** a just-added expense dated in a prior month is hidden until the user clears the filter
+  - **3 months:** users learn the filter; the empty-state action prevents the "data loss" reading
+  - **1 year:** the default view is a deliberate, documented choice
+- **Reversibility:** Low cost — change the default in `Home.tsx`
+- **Traces:**
+  - derives_from: [REQ-003, RVW-050, RVW-077, RVW-083]
+- **Status:** accepted
+- **Decided by:** user
+
+### DEC-008 — Remove the tautological `formatAmount` non-breaking-space test
+
+- **Sprint:** 2
+- **Type:** methodology-deviation
+- **Tier:** Gate
+- **Date:** 2026-12-10
+- **Activity:** /gse:task (TASK-004 triage)
+- **Decision:** Delete the `expect(formatAmount(42.5)).not.toMatch(/\u00a0|\u202f/)` case (RVW-8).
+- **Context:** The case was flagged tautological (RVW-8). Removing a test runs against AGENTS rule 1, so the exception is recorded (RVW-076/092).
+- **Options considered:** Remove the case · Keep it · Replace with a direct separator assertion
+- **Chosen:** Remove it
+- **Excluded alternative:** Keep the guard as-is — not offered; the exact-string `toBe('42.50 €')` assertion above it already proves the separator.
+- **Rationale:** the exact-string assertion is the real guard; the `not.toMatch` restated it. (Reviewers disagreed — RVW-076 — adjudicated here.)
+- **Consequence horizon:**
+  - **Now:** one fewer redundant assertion
+  - **3 months:** if `formatAmount` ever moves to `Intl.NumberFormat`, the exact-string assertion still catches a changed separator
+  - **1 year:** no loss
+- **Reversibility:** Low cost — re-add the case
+- **Traces:**
+  - derives_from: [RVW-008, RVW-076, RVW-092]
 - **Status:** accepted
 - **Decided by:** user

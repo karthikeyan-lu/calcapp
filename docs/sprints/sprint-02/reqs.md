@@ -47,7 +47,8 @@ gse:
 ### REQ-002 — Edit an existing expense
 
 - **Feature:** expense-edit
-- **Status:** draft
+- **Status:** draft  
+- **Changed:** sprint 2 — implemented (TASK-006; see Traces)
 - **Since:** sprint 1
 - **Changed:** —
 - **Type:** functional
@@ -59,12 +60,13 @@ gse:
   1. Given a stored expense 42.50 Food dated 2026-12-01, when I edit it to 50.00 Transport dated 2026-11-15 and save, then the list shows 50.00 Transport 2026-11-15 and localStorage holds exactly that
   2. Given an edit with amount 0 (invalid), when I try to save, then the change is rejected with a message on the amount field and the stored expense is unchanged
   3. Given an edit that is saved, when I reload the app, then the edited values persist
-- **Traces:** derives_from (TASK-003) | tested_by (—) | supersedes (—) | superseded_by (—)
+- **Traces:** derives_from (TASK-006) | tested_by (TST-008, TST-009) | supersedes (—) | superseded_by (—)
 
 ### REQ-003 — Filter expenses by month and category
 
 - **Feature:** expense-filter
-- **Status:** draft
+- **Status:** draft  
+- **Changed:** sprint 2 — implemented (TASK-006; see Traces)
 - **Since:** sprint 1
 - **Changed:** —
 - **Type:** functional
@@ -76,14 +78,15 @@ gse:
   1. Given expenses in November 2026 and December 2026, when I filter to "December 2026", then only the December expenses are listed and the displayed total counts only those
   2. Given expenses across two categories, when I filter to "Food", then only the Food expenses are listed
   3. Given a filter that matches nothing, when it is applied, then an empty-state message is shown and the total is 0.00 €
-- **Traces:** derives_from (TASK-003) | tested_by (—) | supersedes (—) | superseded_by (—)
+- **Traces:** derives_from (TASK-006) | tested_by (TST-010, TST-011, TST-012) | supersedes (—) | superseded_by (—)
 
 ### REQ-004 — Export expenses to CSV
 
 > **When implemented (RVW-028):** neutralize spreadsheet formula injection — prefix cells that begin with `=` `+` `-` `@` so Excel/Sheets cannot evaluate them.
 
 - **Feature:** expense-export
-- **Status:** draft
+- **Status:** draft  
+- **Changed:** sprint 2 — implemented (TASK-006; see Traces)
 - **Since:** sprint 1
 - **Changed:** —
 - **Type:** functional
@@ -95,7 +98,7 @@ gse:
   1. Given two recorded expenses, when I click Export, then a file downloads containing a header row and one row per expense with amount, category and date
   2. Given the current filter, when I click Export, then only the filtered expenses are exported
   3. Given no expenses, when I click Export, then the file contains the header row only
-- **Traces:** derives_from (TASK-003) | tested_by (—) | supersedes (—) | superseded_by (—)
+- **Traces:** derives_from (TASK-006) | tested_by (TST-013, TST-014, TST-015) | supersedes (—) | superseded_by (—)
 
 ## Non-Functional Requirements
 
@@ -125,7 +128,7 @@ gse:
 - **Target:** every field is reachable by Tab, values typeable, and the form submittable, with no mouse use; focus is visibly indicated
 - **Measurement:** Testing Library interaction tests that use only keyboard events (`userEvent.tab`/`type`/`keyboard`)
 - **Priority:** Should
-- **Traces:** derives_from (TASK-003) | tested_by (—) | supersedes (—) | superseded_by (—)
+- **Traces:** derives_from (TASK-006) | tested_by (—)   # verification deferred (RVW-066/081) | supersedes (—) | superseded_by (—)
 
 ### REQ-103 — Corrupt stored data never breaks the page
 
@@ -153,7 +156,7 @@ gse:
 - **Target:** < 300 ms for 1,000 expenses
 - **Measurement:** automated timing test on a seeded set of 1,000 expenses
 - **Priority:** Could
-- **Traces:** derives_from (TASK-003) | tested_by (—) | supersedes (—) | superseded_by (—)
+- **Traces:** derives_from (TASK-006) | tested_by (—)   # verification deferred (RVW-066/081) | supersedes (—) | superseded_by (—)
 
 ## Retired Requirements
 

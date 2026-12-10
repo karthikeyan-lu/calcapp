@@ -58,7 +58,7 @@ graph TD
 |-----------|----------------|--------------|
 | `src/pages/Home.tsx` | Dashboard: month total, per-category breakdown, filter controls, newest-first list, delete, edit link, Export | REQ-001, REQ-003, REQ-004, REQ-102 |
 | `src/pages/EditExpense.tsx` *(new)* | Load one expense by `:id`, render `ExpenseForm` prefilled, save and return to `/` | REQ-002, REQ-102 |
-| `src/ExpenseForm.tsx` | Labelled amount/category/date fields, validation, `onAdd` callback — reused unchanged for edit | REQ-002, REQ-102 |
+| `src/ExpenseForm.tsx` | Labelled amount/category/date fields, validation, `onAdd` callback — reused for edit with optional `initial` / `submitLabel` props (RVW-057) | REQ-002, REQ-102 |
 | `src/selectors.ts` *(new)* | Pure derivations: `totalsByCategory`, `filterExpenses`, `toCsv` | REQ-001, REQ-003, REQ-004, REQ-101, REQ-104 |
 | `src/storage.ts` | `loadExpenses` / `saveExpenses` over `localStorage`; validation on load | REQ-103 |
 | `src/expense.ts`, `src/money.ts` | Expense model + validation; amount formatting + month total | REQ-001 |
@@ -66,7 +66,7 @@ graph TD
 ## Interface Contracts
 
 ```
-selectors.totalsByCategory(expenses: Expense[], month: string): { category: Category; total: number }[]
+selectors.totalsByCategory<T extends ExpenseDraft>(expenses: readonly T[], month?: string): { category: Category; total: number }[]   // RVW-056: month optional (unset = all months)
   - pure; month = "YYYY-MM"; returns only categories with a non-zero total (REQ-001 AC3)
   - errors: none; empty input → []
   - side effects: none
@@ -77,7 +77,7 @@ selectors.filterExpenses(expenses: Expense[], filter: { month?: string; category
   - side effects: none
 
 selectors.toCsv(expenses: Expense[]): string
-  - pure; returns "amount,category,date\n" + one line per expense (ISO date), CRLF-terminated
+  - pure; returns "amount,category,date\n" + one line per expense (ISO date), **LF-terminated** (RVW-055/091)
   - errors: none; empty input → header line only (REQ-004 AC3)
   - side effects: none
 
