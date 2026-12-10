@@ -1,5 +1,5 @@
 import { readFileSync } from 'node:fs'
-import { fileURLToPath } from 'node:url'
+import { resolve } from 'node:path'
 import type { Category, ExpenseDraft } from '../src/expense'
 import { totalsByCategory } from '../src/selectors'
 
@@ -53,7 +53,7 @@ describe('selectors.totalsByCategory', () => {
 describe('policy: framework-free derivation module', () => {
   // TST-007 — DEC-004
   it('src/selectors.ts does not import react or react-dom', () => {
-    const source = readFileSync(fileURLToPath(new URL('../src/selectors.ts', import.meta.url)), 'utf8')
+    const source = readFileSync(resolve(process.cwd(), 'src/selectors.ts'), 'utf8')
 
     expect(source).not.toMatch(/from\s+['"]react['"]/)
     expect(source).not.toMatch(/from\s+['"]react-dom['"]/)

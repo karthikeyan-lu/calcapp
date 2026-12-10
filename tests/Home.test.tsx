@@ -12,6 +12,12 @@ function renderDashboard() {
   return render(<RouterProvider router={router} />)
 }
 
+// The dashboard now has a "By category" block and the expense list side by side;
+// queries about the list are scoped to its region so they do not match the breakdown.
+function expenseList() {
+  return screen.getByRole('region', { name: 'Expenses' })
+}
+
 describe('dashboard', () => {
   beforeEach(() => {
     // Freeze the clock so "this month" is always November 2026.
@@ -32,7 +38,7 @@ describe('dashboard', () => {
 
     renderDashboard()
 
-    const items = screen.getAllByRole('listitem')
+    const items = within(expenseList()).getAllByRole('listitem')
     expect(items).toHaveLength(2)
     expect(items[0]).toHaveTextContent('42.50 €')
     expect(items[0]).toHaveTextContent('Food')
@@ -61,12 +67,12 @@ describe('dashboard', () => {
 
     renderDashboard()
 
-    fireEvent.click(within(screen.getByText(/Food/)).getByRole('button', { name: 'Delete' }))
+    fireEvent.click(within(within(expenseList()).getByText(/Food/)).getByRole('button', { name: 'Delete' }))
 
-    const items = screen.getAllByRole('listitem')
+    const items = within(expenseList()).getAllByRole('listitem')
     expect(items).toHaveLength(1)
     expect(items[0]).toHaveTextContent('Transport')
-    expect(screen.queryByText(/Food/)).not.toBeInTheDocument()
+    expect(within(expenseList()).queryByText(/Food/)).not.toBeInTheDocument()
     expect(screen.getByText('Total: 0.00 €')).toBeInTheDocument()
     expect(loadExpenses()).toEqual([stored[0]])
   })
@@ -81,9 +87,9 @@ describe('dashboard', () => {
 
     renderDashboard()
 
-    fireEvent.click(within(screen.getByText(/Food/)).getByRole('button', { name: 'Delete' }))
+    fireEvent.click(within(within(expenseList()).getByText(/Food/)).getByRole('button', { name: 'Delete' }))
 
-    expect(screen.getAllByRole('listitem')).toHaveLength(2)
+    expect(within(expenseList()).getAllByRole('listitem')).toHaveLength(2)
     expect(screen.getByText('Total: 42.50 €')).toBeInTheDocument()
     expect(loadExpenses()).toEqual(stored)
   })
