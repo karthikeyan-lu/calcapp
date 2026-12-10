@@ -95,7 +95,7 @@ items:
     - RVW-079
     - RVW-090
   acceptance_criteria: ''
-  status: in-progress
+  status: review
   requires_review: true
   delivered_at: null
   completed_at: null
@@ -110,14 +110,14 @@ items:
     uncommitted_changes: 0
   github_issue: null
   test_evidence:
-    status: absent
-    campaign_ref: null
-    timestamp: null
-    pass_rate: null
-    code_coverage: null
-    summary: null
+    status: pass
+    campaign_ref: docs/sprints/sprint-03/test-reports/campaign-2026-12-10-integration.md
+    timestamp: '2026-12-10T14:24:10Z'
+    pass_rate: 100.0
+    code_coverage: 99.39
+    summary: 92/92 tests; build+lint green; 99.39% stmts
   created: '2026-12-10T14:17:51Z'
-  updated: '2026-12-10T14:17:51Z'
+  updated: '2026-12-10T14:24:10Z'
 - id: TASK-008
   title: Verify REQ-102 (keyboard-only) and REQ-104 (CSV export timing)
   description: ''
@@ -133,7 +133,7 @@ items:
     - RVW-066
     - RVW-081
   acceptance_criteria: ''
-  status: planned
+  status: review
   requires_review: false
   delivered_at: null
   completed_at: null
@@ -141,18 +141,18 @@ items:
   origin_ref: docs/sprints/sprint-02/review.md
   git:
     branch: gse/sprint-03/test/nfr-verification
-    branch_status: planned
-    worktree: null
-    worktree_status: null
+    branch_status: active
+    worktree: .worktrees/sprint-03-test-nfr-verification
+    worktree_status: active
     last_commit: null
     uncommitted_changes: 0
   github_issue: null
   test_evidence:
-    status: absent
-    campaign_ref: null
-    timestamp: null
-    pass_rate: null
-    code_coverage: null
-    summary: null
+    status: pass
+    campaign_ref: docs/sprints/sprint-03/test-reports/campaign-2026-12-10-TASK-008.md
+    timestamp: '2026-12-10T14:24:10Z'
+    pass_rate: 100.0
+    code_coverage: 99.37
+    summary: 90/90 tests; build+lint green; REQ-102/104 verified
   created: '2026-12-10T14:17:51Z'
-  updated: '2026-12-10T14:17:51Z'
+  updated: '2026-12-10T14:24:10Z'

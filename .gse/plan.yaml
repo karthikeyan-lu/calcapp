@@ -15,8 +15,8 @@ tasks:
   branch: gse/sprint-03/test/nfr-verification
 budget:
   total: 10
-  consumed: 0
-  remaining: 10
+  consumed: 3
+  remaining: 7
 workflow:
   expected:
   - collect
@@ -45,9 +45,11 @@ workflow:
   - activity: tests
     completed_at: '2026-12-10T14:25:00Z'
     notes: TST-016 (REQ-102), TST-017 (REQ-104)
-  active: produce
+  - activity: produce
+    completed_at: '2026-12-10T14:24:10Z'
+    notes: TASK-007 (LOW fixes) + TASK-008 (REQ-102/104) — build+tests+lint green
+  active: review
   pending:
-  - review
   - deliver
   skipped:
   - activity: design
@@ -55,9 +57,9 @@ workflow:
   - activity: preview
     reason: no new UI
 coherence:
-  last_evaluated: '2026-12-10T14:17:51Z'
+  last_evaluated: '2026-12-10T14:24:10Z'
   scope_changes: []
   alerts: []
 risks: []
 created: '2026-12-10T14:17:51Z'
-updated: '2026-12-10T14:17:51Z'
+updated: '2026-12-10T14:24:10Z'

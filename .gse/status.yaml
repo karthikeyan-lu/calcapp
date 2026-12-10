@@ -4,7 +4,7 @@
 
 gse_version: "0.93.7"                  # filled by /gse:hug from VERSION registry at project init
 current_sprint: 3                      # sprint 3 (successor)
-current_phase: LC01                    # LC00 | LC01 | LC02 | LC03
+current_phase: LC02                    # LC00 | LC01 | LC02 | LC03
 
 # Session pause state (set by /gse:pause, cleared by /gse:resume)
 session_paused: true                   # true between /gse:pause and /gse:resume
@@ -50,7 +50,7 @@ counters_last_write: "2026-12-10T13:38:19.569719Z"                # ISO 8601 —
 # P6 scope reconciliation — recorded at start of creator activities (produce, task)
 # Used at closure to compute `git diff --name-status <sha>..HEAD` and detect scope drift
 # Cleared at activity closure; empty when not in a creator activity
-activity_start_sha: "42967c8"
+activity_start_sha: null
 
 # P14 coach agent — pedagogy-axis history (spec P14 + agents/coach.md)
 # Each entry records a preamble offered by the coach and the user's response.
@@ -96,12 +96,13 @@ workflow_observations:
     summarized: false
 
 last_activity: "/gse:produce"       # e.g., /gse:produce
-last_activity_timestamp: "2026-12-10T14:18:52Z"
+last_activity_timestamp: "2026-12-10T14:24:10Z"
 
 # Per-activity completion history (appended by orchestrator at each transition).
 # Authoritative source for `workflow.completed[*].completed_at` in `.gse/plan.yaml`.
 # Scoped to the current sprint — reset when `/gse:plan --strategic` creates a new sprint.
-activity_history: []
+activity_history:
+- {activity: produce, completed_at: "2026-12-10T14:24:10Z", sprint: 3, notes: "TASK-007 + TASK-008 produced; both green"}
 
 # Stale sprint detection (complexity/session-based, not calendar-based)
 sessions_without_progress: 0
