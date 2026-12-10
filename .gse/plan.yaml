@@ -39,13 +39,11 @@ workflow:
   - activity: plan
     completed_at: '2026-12-10T13:51:06Z'
     notes: sprint 2 planned — 2 tasks, 6 pts (TASK-006, TASK-004)
+  - activity: review
+    completed_at: '2026-12-10T14:05:00Z'
+    notes: sprint-2 review — 47 findings (6 HIGH, 18 MEDIUM, 23 LOW); fix inserted
   active: fix
-  pending: [deliver]
-  - design
-  - preview
-  - tests
-  - produce
-  - review
+  pending:
   - deliver
   skipped: []
 coherence:
