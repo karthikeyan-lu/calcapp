@@ -95,17 +95,17 @@ items:
     - RVW-079
     - RVW-090
   acceptance_criteria: ''
-  status: done
+  status: delivered
   requires_review: true
-  delivered_at: null
+  delivered_at: '2026-12-10T14:35:58Z'
   completed_at: '2026-12-10T14:32:51Z'
   origin: review
   origin_ref: docs/sprints/sprint-02/review.md
   git:
     branch: gse/sprint-03/feat/low-findings
-    branch_status: active
+    branch_status: deleted
     worktree: .worktrees/sprint-03-feat-low-findings
-    worktree_status: active
+    worktree_status: removed
     last_commit: null
     uncommitted_changes: 0
   github_issue: null
@@ -134,17 +134,17 @@ items:
     - RVW-066
     - RVW-081
   acceptance_criteria: ''
-  status: done
+  status: delivered
   requires_review: false
-  delivered_at: null
+  delivered_at: '2026-12-10T14:35:58Z'
   completed_at: '2026-12-10T14:32:51Z'
   origin: review
   origin_ref: docs/sprints/sprint-02/review.md
   git:
     branch: gse/sprint-03/test/nfr-verification
-    branch_status: active
+    branch_status: deleted
     worktree: .worktrees/sprint-03-test-nfr-verification
-    worktree_status: active
+    worktree_status: removed
     last_commit: null
     uncommitted_changes: 0
   github_issue: null
