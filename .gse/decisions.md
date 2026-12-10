@@ -78,3 +78,51 @@ Each DEC-NNN entry follows this canonical structure — the single DEC format; a
 - **Reversibility:** Medium cost — mode can be changed later via `/gse:go`, but downstream artefacts differ per mode
 - **Status:** accepted
 - **Decided by:** user
+
+### DEC-003 — Edit an expense via a dedicated /edit/:id page
+
+- **Sprint:** 1
+- **Type:** architectural
+- **Tier:** Gate
+- **Date:** 2026-12-10
+- **Activity:** /gse:design
+- **Branch:** gse/sprint-01/integration
+- **Decision:** Editing happens on a dedicated `/edit/:id` route that reuses `ExpenseForm`.
+- **Context:** REQ-002 requires editing; OQ-001 asked where (inline vs dedicated page). Editing was absent in v0.1.
+- **Options considered:** Dedicated `/edit/:id` page · Inline editing in the dashboard row
+- **Chosen:** Dedicated `/edit/:id` page
+- **Rationale:** Consistent with the existing `/add` flow, reuses `ExpenseForm` unchanged, is keyboard-navigable and easy to test (mounts the exported `routes`), and gives a shareable URL.
+- **Consequence horizon:**
+  - **Now:** one new page component + one route; `ExpenseForm` reused as-is
+  - **3 months:** if fields are added, add/edit stay in sync automatically
+  - **1 year:** a list of per-record routes that scale to more edit operations
+- **Reversibility:** Medium cost — moving to inline editing would rewrite Home's row rendering
+- **Traces:**
+  - derives_from: [OQ-001, REQ-002]
+  - impacts: [DES-001]
+- **Status:** accepted
+- **Decided by:** user
+
+### DEC-004 — Framework-free derivation module (src/selectors.ts)
+
+- **Sprint:** 1
+- **Type:** architectural
+- **Tier:** Gate
+- **Date:** 2026-12-10
+- **Activity:** /gse:design
+- **Branch:** gse/sprint-01/integration
+- **Decision:** Per-category totals, filtering and CSV generation live in a pure module `src/selectors.ts`, with no React import.
+- **Context:** REQ-001/003/004 add derived views over the expense list; the architect checklist favours a framework-free domain module when a heavy UI framework is in scope.
+- **Options considered:** Pure `src/selectors.ts` module · Compute inline in the components
+- **Chosen:** Pure `src/selectors.ts` module
+- **Rationale:** Keeps pages thin and render-free logic unit-testable (including the REQ-101/104 performance measurements), avoids entangling derivations with React state.
+- **Consequence horizon:**
+  - **Now:** one new module + its unit tests; small import in Home
+  - **3 months:** new derived views (charts, summaries) reuse the same module
+  - **1 year:** a stable, framework-independent domain layer
+- **Reversibility:** Low cost — inline the functions again if the module proves unnecessary
+- **Traces:**
+  - derives_from: [REQ-001, REQ-003, REQ-004]
+  - impacts: [DES-002]
+- **Status:** accepted
+- **Decided by:** user

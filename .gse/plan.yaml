@@ -15,12 +15,16 @@ tasks:
     order: 1
     complexity: 3
     branch: gse/sprint-01/docs/capture-requirements
-  - id: TASK-001
+  - id: TASK-005
     order: 2
+    complexity: 3
+    branch: gse/sprint-01/feat/category-totals
+  - id: TASK-001
+    order: 3
     complexity: 3
     branch: gse/sprint-01/feat/review-findings
   - id: TASK-002
-    order: 3
+    order: 4
     complexity: 1
     branch: gse/sprint-01/test/coverage-baseline
 
@@ -41,13 +45,26 @@ workflow:
     - activity: plan
       completed_at: "2026-12-10T11:10:00Z"
       notes: "sprint 1 planned — 3 tasks, 7 pts (TASK-003, TASK-001, TASK-002)"
-  active: reqs
-  pending: [design, preview, tests, produce, review, deliver]
+    - activity: reqs
+      completed_at: "2026-12-10T11:20:00Z"
+      notes: "8 REQs approved (REQ-001..004, REQ-101..104); 3 OQ parked for DESIGN"
+    - activity: design
+      completed_at: "2026-12-10T11:30:00Z"
+      notes: "design approved — DES-001..004, DEC-003/004; OQ-001..003 resolved"
+    - activity: preview
+      completed_at: "2026-12-10T11:40:00Z"
+      notes: "static preview approved — dashboard per-category totals (TASK-005); TASK-005 added to sprint"
+  active: tests
+  pending: [produce, review, deliver]
   skipped: []
 
 coherence:
-  last_evaluated: "2026-12-10T11:10:00Z"
-  scope_changes: []
+  last_evaluated: "2026-12-10T11:40:00Z"
+  scope_changes:
+    - timestamp: "2026-12-10T11:35:00Z"
+      trigger: tactical-replan
+      description: "Added TASK-005 (implement per-category totals, REQ-001) to sprint 1 — the sprint had no user-visible task, blocking PREVIEW and the REQ→task chain"
+      budget_impact: "+3 pts"
   alerts: []
 
 risks: []

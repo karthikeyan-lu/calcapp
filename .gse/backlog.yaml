@@ -143,3 +143,38 @@ items:
       summary: null
     created: "2026-12-10T11:05:00Z"
     updated: "2026-12-10T11:10:00Z"
+
+  - id: TASK-005
+    title: "Implement per-category totals on the dashboard"
+    description: "Show the current-month total spent per category, derived via src/selectors.ts (DES-002)."
+    artefact_type: code
+    sprint: 1
+    priority: must
+    complexity: 3
+    traces:
+      implements: [REQ-001]
+      derives_from: [REQ-001, DES-002, DEC-004]
+    acceptance_criteria: "Given 42.50 Food and 7.50 Food this month, when I open the dashboard, then the Food total is 50.00 EUR; last month's expenses are excluded; a category with no spend is not shown. npm run test:run and npm run lint pass."
+    status: planned
+    requires_review: true
+    delivered_at: null
+    completed_at: null
+    origin: plan
+    origin_ref: "REQ-001"
+    git:
+      branch: "gse/sprint-01/feat/category-totals"
+      branch_status: planned
+      worktree: null
+      worktree_status: null
+      last_commit: null
+      uncommitted_changes: 0
+    github_issue: null
+    test_evidence:
+      status: absent
+      campaign_ref: null
+      timestamp: null
+      pass_rate: null
+      code_coverage: null
+      summary: null
+    created: "2026-12-10T11:35:00Z"
+    updated: "2026-12-10T11:35:00Z"
