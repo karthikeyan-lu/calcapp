@@ -128,7 +128,7 @@ gse:
 - **Target:** every field is reachable by Tab, values typeable, and the form submittable, with no mouse use; focus is visibly indicated
 - **Measurement:** Testing Library interaction tests that use only keyboard events (`userEvent.tab`/`type`/`keyboard`)
 - **Priority:** Should
-- **Traces:** derives_from (TASK-006) | tested_by (—)   # verification deferred (RVW-066/081) | supersedes (—) | superseded_by (—)
+- **Traces:** derives_from (TASK-006) | tested_by (TST-016 — PARTIAL: reachability/typing/submit; "focus is visibly indicated" not jsdom-verifiable, RVW-098) | supersedes (—) | superseded_by (—)
 
 ### REQ-103 — Corrupt stored data never breaks the page
 
@@ -156,7 +156,7 @@ gse:
 - **Target:** < 300 ms for 1,000 expenses
 - **Measurement:** automated timing test on a seeded set of 1,000 expenses
 - **Priority:** Could
-- **Traces:** derives_from (TASK-006) | tested_by (—)   # verification deferred (RVW-066/081) | supersedes (—) | superseded_by (—)
+- **Traces:** derives_from (TASK-006) | tested_by (TST-017) | supersedes (—) | superseded_by (—)
 
 ## Retired Requirements
 
@@ -171,9 +171,9 @@ _None yet._
 | REQ-003 | expense-filter  | sprint 1 |        |       | draft  | —             |
 | REQ-004 | expense-export  | sprint 1 |        |       | draft  | —             |
 | REQ-101 | category-totals | sprint 1 | DES-002 | TST-004 | draft  | —             |
-| REQ-102 | expense-edit    | sprint 1 |        |       | draft  | —             |
+| REQ-102 | expense-edit    | sprint 1 |        | TST-016 (partial) | draft  | —             |
 | REQ-103 | expense-list    | sprint 1 | —       | existing | draft  | —             |
-| REQ-104 | expense-export  | sprint 1 |        |       | draft  | —             |
+| REQ-104 | expense-export  | sprint 1 |        | TST-017 | draft  | —             |
 
 ## Quality Coverage Matrix
 

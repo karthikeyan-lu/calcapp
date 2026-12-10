@@ -131,3 +131,27 @@ describe('selectors.toCsv', () => {
     expect(toCsv([dangerous])).toContain(`'${date}`)
   })
 })
+
+describe('selectors.toCsv performance', () => {
+  // TST-017 — REQ-104: generate the CSV **blob** for 1,000 expenses in under 300 ms.
+  // RVW-106: measure the real export path (string + Blob), not just the string; the
+  // 300 ms bound is REQ-104's target and is a coarse smoke bound (not a regression
+  // detector) — the shape assertion below is what guards correctness.
+  it('generates the CSV blob for 1,000 expenses in under 300 ms', () => {
+    const categories: Category[] = ['Food', 'Transport', 'Housing', 'Leisure', 'Other']
+    const expenses: StoredExpense[] = []
+    for (let i = 0; i < 1000; i += 1) {
+      const day = String((i % 28) + 1).padStart(2, '0')
+      expenses.push(expense(1 + (i % 50), categories[i % categories.length], `2026-12-${day}`, `e${i}`))
+    }
+
+    const start = performance.now()
+    const csv = toCsv(expenses)
+    const blob = new Blob([csv], { type: 'text/csv' })
+    const elapsed = performance.now() - start
+
+    expect(csv.trim().split('\n')).toHaveLength(1001) // header + 1,000 rows
+    expect(blob.size).toBeGreaterThan(0)
+    expect(elapsed).toBeLessThan(300)
+  })
+})

@@ -82,4 +82,14 @@ gse:
 
 ## Notes
 
-- **Deferred verification (RVW-066/081):** REQ-102 (keyboard-only) and REQ-104 (CSV export timing) are implemented but not yet verified — no keyboard-event test and no 1,000-row `toCsv` timing test. Recorded as a known limit; verification is a candidate for a successor sprint.
+- **TST-016 / TST-017 (TASK-008):** TST-016 verifies REQ-102 keyboard-only — reachability,
+  typing and submit — using `userEvent.setup({ skipClick: true })` (RVW-097) so no pointer
+  events are emitted. REQ-102 is **partial**: its "focus is visibly indicated" clause is not
+  verifiable in jsdom (`:focus-visible`) and is recorded as a known limit (RVW-098).
+  TST-017 verifies REQ-104 (CSV blob < 300 ms, RVW-106).
+- **LOW-finding regression tests (TASK-007):** the filter group label (RVW-068); Cancel-beside-
+  Save (RVW-069) and read-at-write edit (RVW-061) in `tests/EditExpense.test.tsx`; the download
+  helper (RVW-060) in `tests/download.test.ts`; and a mixed-month, explicitly-filtered,
+  exactly-counted 1,000-row diagnostic (RVW-090/096, `tests/CategoryTotals.test.tsx`).
+- **Cross-sprint baseline (RVW-075 / RVW-095):** the merged-integration full-suite run is
+  recorded in `test-reports/campaign-2026-12-10-integration.md` (TCP-004).

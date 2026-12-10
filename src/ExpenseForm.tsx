@@ -7,11 +7,14 @@ type Props = {
   onAdd: (expense: ExpenseDraft) => void
   initial?: ExpenseDraft
   submitLabel?: string
+  // RVW-069: an optional secondary action rendered beside the submit button, so a
+  // host page (EditExpense) can offer Cancel as a button rather than a detached link.
+  onCancel?: () => void
 }
 
 type Invalid = Extract<ValidationResult, { ok: false }>
 
-export default function ExpenseForm({ onAdd, initial, submitLabel = 'Add' }: Props) {
+export default function ExpenseForm({ onAdd, initial, submitLabel = 'Add', onCancel }: Props) {
   const [amount, setAmount] = useState(initial ? String(initial.amount) : '')
   const [category, setCategory] = useState<Category>(initial ? initial.category : CATEGORIES[0])
   const [date, setDate] = useState(initial ? initial.date : '')
@@ -76,7 +79,14 @@ export default function ExpenseForm({ onAdd, initial, submitLabel = 'Add' }: Pro
         />
       </label>
 
-      <button type="submit">{submitLabel}</button>
+      <div className="form-actions">
+        <button type="submit">{submitLabel}</button>
+        {onCancel ? (
+          <button type="button" onClick={onCancel}>
+            Cancel
+          </button>
+        ) : null}
+      </div>
     </form>
   )
 }
