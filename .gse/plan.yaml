@@ -2,7 +2,7 @@ version: 1
 id: PLN-002
 sprint: 2
 mode: full
-status: active                            # active | completed | abandoned — set at PLAN approval
+status: completed                        # set at DELIVER (sprint 2)
 goal: Implement the deferred v0.2 features (edit, filter, CSV export) and clear the remaining v0.1 LOW review findings.
 tasks:
 - id: TASK-006
@@ -51,4 +51,4 @@ coherence:
   alerts: []
 risks: []
 created: '2026-12-10T13:51:06Z'
-updated: '2026-12-10T13:51:06Z'
+updated: '2026-12-10T14:06:43Z'
