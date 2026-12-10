@@ -1,4 +1,5 @@
 import type { Category, ExpenseDraft } from './expense'
+import { inMonth } from './money'
 
 export type CategoryTotal = {
   category: Category
@@ -15,7 +16,7 @@ export function totalsByCategory(
   const totals = new Map<Category, number>()
 
   for (const expense of expenses) {
-    if (expense.date.slice(0, 7) !== month) continue
+    if (!inMonth(expense.date, month)) continue
     totals.set(expense.category, (totals.get(expense.category) ?? 0) + expense.amount)
   }
 

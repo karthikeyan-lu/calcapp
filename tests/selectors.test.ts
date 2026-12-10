@@ -52,10 +52,13 @@ describe('selectors.totalsByCategory', () => {
 
 describe('policy: framework-free derivation module', () => {
   // TST-007 — DEC-004
-  it('src/selectors.ts does not import react or react-dom', () => {
+  it('src/selectors.ts does not import react or react-dom (any form or subpath)', () => {
+    // process.cwd() is the Vitest project root; import.meta.url is not a file: URL
+    // under this jsdom setup (RVW-046).
     const source = readFileSync(resolve(process.cwd(), 'src/selectors.ts'), 'utf8')
 
-    expect(source).not.toMatch(/from\s+['"]react['"]/)
-    expect(source).not.toMatch(/from\s+['"]react-dom['"]/)
+    // RVW-030: match side-effect imports, require() and react-prefixed subpaths
+    // (react/jsx-runtime, react-dom/client), not just two literal specifiers.
+    expect(source).not.toMatch(/(?:from|require\()\s*['"]react(-dom)?(\/|['"])/)
   })
 })

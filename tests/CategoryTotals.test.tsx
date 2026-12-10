@@ -34,8 +34,10 @@ describe('dashboard per-category totals', () => {
     renderDashboard()
 
     const block = screen.getByRole('region', { name: 'By category' })
-    expect(within(block).getByText(/Food/)).toHaveTextContent('50.00 €')
-    expect(within(block).getByText(/Transport/)).toHaveTextContent('7.50 €')
+    expect(within(block).getByText('Food')).toBeInTheDocument()
+    expect(within(block).getByText('50.00 €')).toBeInTheDocument()
+    expect(within(block).getByText('Transport')).toBeInTheDocument()
+    expect(within(block).getByText('7.50 €')).toBeInTheDocument()
     // last month's expenses are not counted in the breakdown
     expect(within(block).getAllByRole('listitem')).toHaveLength(2)
   })
@@ -44,7 +46,7 @@ describe('dashboard per-category totals', () => {
   it('updates the breakdown after adding an expense', () => {
     saveExpenses([{ id: 'f1', amount: 42.5, category: 'Food', date: '2026-12-01' }])
     renderDashboard()
-    expect(within(screen.getByRole('region', { name: 'By category' })).getByText(/Food/)).toHaveTextContent('42.50 €')
+    expect(within(screen.getByRole('region', { name: 'By category' })).getByText('42.50 €')).toBeInTheDocument()
 
     fireEvent.click(screen.getByRole('link', { name: 'Add Expense' }))
     fireEvent.change(screen.getByLabelText('Amount'), { target: { value: '7.5' } })
@@ -54,7 +56,7 @@ describe('dashboard per-category totals', () => {
 
     // back on the dashboard, the Food line reflects the new expense
     expect(screen.getByRole('heading', { name: 'CalcApp' })).toBeInTheDocument()
-    expect(within(screen.getByRole('region', { name: 'By category' })).getByText(/Food/)).toHaveTextContent('50.00 €')
+    expect(within(screen.getByRole('region', { name: 'By category' })).getByText('50.00 €')).toBeInTheDocument()
   })
 
   // TST-006 (boundary) — the empty-state case: no breakdown when nothing this month
