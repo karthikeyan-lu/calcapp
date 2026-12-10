@@ -5,14 +5,16 @@ import type { Category, ExpenseDraft, ExpenseField, ValidationResult } from './e
 
 type Props = {
   onAdd: (expense: ExpenseDraft) => void
+  initial?: ExpenseDraft
+  submitLabel?: string
 }
 
 type Invalid = Extract<ValidationResult, { ok: false }>
 
-export default function ExpenseForm({ onAdd }: Props) {
-  const [amount, setAmount] = useState('')
-  const [category, setCategory] = useState<Category>(CATEGORIES[0])
-  const [date, setDate] = useState('')
+export default function ExpenseForm({ onAdd, initial, submitLabel = 'Add' }: Props) {
+  const [amount, setAmount] = useState(initial ? String(initial.amount) : '')
+  const [category, setCategory] = useState<Category>(initial ? initial.category : CATEGORIES[0])
+  const [date, setDate] = useState(initial ? initial.date : '')
   const [error, setError] = useState<Invalid | null>(null)
 
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
@@ -74,7 +76,7 @@ export default function ExpenseForm({ onAdd }: Props) {
         />
       </label>
 
-      <button type="submit">Add</button>
+      <button type="submit">{submitLabel}</button>
     </form>
   )
 }

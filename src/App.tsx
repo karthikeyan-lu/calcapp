@@ -1,6 +1,7 @@
 import { createBrowserRouter, Link, Outlet, RouterProvider } from 'react-router'
 import Home from './pages/Home'
 import AddExpense from './pages/AddExpense'
+import EditExpense from './pages/EditExpense'
 
 function Layout() {
   return (
@@ -22,6 +23,7 @@ export const routes = [
     children: [
       { path: '/', element: <Home /> },
       { path: '/add', element: <AddExpense /> },
+      { path: '/edit/:id', element: <EditExpense /> },
     ],
   },
 ]
