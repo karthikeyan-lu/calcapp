@@ -24,6 +24,13 @@ describe('dashboard filter + export', () => {
     vi.useRealTimers()
   })
 
+  // RVW-068 — the filter controls are a labelled group.
+  it('groups the filter controls under a "Filter" label', () => {
+    renderDashboard()
+
+    expect(screen.getByRole('group', { name: 'Filter' })).toBeInTheDocument()
+  })
+
   // TST-012 — REQ-003
   it('restricts the list and the total by month and category', () => {
     const stored: StoredExpense[] = [

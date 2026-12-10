@@ -70,10 +70,10 @@ describe('dashboard per-category totals', () => {
   })
 })
 
-// Diagnostic (non-gating) — dashboard render time for 1,000 expenses. jsdom's DOM
-// cost dominates and is not REQ-101's "reference machine", so the elapsed time is
-// logged rather than asserted. REQ-101 itself is verified by the pure derivation
-// test in tests/selectors.test.ts (reclassified at FIX — DEC-006).
+// Dashboard render of 1,000 expenses. jsdom's DOM cost is not REQ-101's "reference
+// machine", so the elapsed time is LOGGED, not asserted (REQ-101 is verified by the pure
+// derivation test in tests/selectors.test.ts — DEC-006). The ROW COUNT, however, IS
+// asserted (RVW-096) — this block is not "non-gating", only its timing is.
 describe('dashboard render diagnostic (1,000 expenses)', () => {
   beforeEach(() => {
     vi.useFakeTimers({ toFake: ['Date'] })
@@ -88,9 +88,11 @@ describe('dashboard render diagnostic (1,000 expenses)', () => {
     const categories: Category[] = ['Food', 'Transport', 'Housing', 'Leisure', 'Other']
     const expenses: StoredExpense[] = []
     for (let i = 0; i < 1000; i += 1) {
-      // all in the current month, so the default filter shows the whole 1,000
+      // RVW-090: a mixed-month data set — the diagnostic must not be reshaped to fit
+      // the default "this month" filter. Two thirds land in the current month.
+      const month = i % 3 === 0 ? '2026-11' : '2026-12'
       const day = String((i % 28) + 1).padStart(2, '0')
-      expenses.push({ id: `e${i}`, amount: 1 + (i % 50), category: categories[i % categories.length], date: `2026-12-${day}` })
+      expenses.push({ id: `e${i}`, amount: 1 + (i % 50), category: categories[i % categories.length], date: `${month}-${day}` })
     }
     saveExpenses(expenses)
 
@@ -98,7 +100,14 @@ describe('dashboard render diagnostic (1,000 expenses)', () => {
     renderDashboard()
     const elapsed = performance.now() - start
 
+    // RVW-096: set the filter explicitly (mixed months), then count the EXPENSE rows
+    // exactly, scoped to the expenses region (not every <li> in the document). The
+    // 20 s timeout is honest: this renders the 1,000-row list twice (default month,
+    // then All) — not the accessibility tree.
+    fireEvent.change(screen.getByLabelText('Month'), { target: { value: 'All' } })
+
     console.info(`[diagnostic] jsdom render of 1,000 expenses: ${elapsed.toFixed(1)} ms`)
-    expect(screen.getAllByRole('listitem').length).toBeGreaterThan(1000)
-  })
+    const list = screen.getByRole('region', { name: /expenses/i })
+    expect(within(list).getAllByRole('listitem')).toHaveLength(1000)
+  }, 20000)
 })

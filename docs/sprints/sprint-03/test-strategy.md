@@ -82,4 +82,13 @@ gse:
 
 ## Notes
 
-- **Deferred verification (RVW-066/081):** REQ-102 (keyboard-only) and REQ-104 (CSV export timing) are implemented but not yet verified — no keyboard-event test and no 1,000-row `toCsv` timing test. Recorded as a known limit; verification is a candidate for a successor sprint.
+- **LOW-finding regression tests (TASK-007):** this branch adds or updates — the filter
+  group label (RVW-068, `tests/FilterExport.test.tsx`); Cancel-beside-Save (RVW-069) and
+  read-at-write edit (RVW-061) in `tests/EditExpense.test.tsx`; the download helper
+  (RVW-060) in `tests/download.test.ts`; and a mixed-month, explicitly-filtered, exactly-
+  counted 1,000-row diagnostic (RVW-090/096, `tests/CategoryTotals.test.tsx`).
+- **TST-016 / TST-017** (REQ-102 keyboard-only, REQ-104 CSV timing) belong to **TASK-008**
+  and live on the `gse/sprint-03/test/nfr-verification` branch — not here (RVW-104).
+- **Cross-sprint baseline (RVW-075 / RVW-095):** a full-suite run of **this feature branch**
+  is recorded in `test-reports/campaign-2026-12-10-feat-low-findings.md`; the true
+  **merged-integration** baseline is produced at DELIVER (TCP-004).

@@ -2,8 +2,8 @@ import { Link } from 'react-router'
 import { useMemo, useState } from 'react'
 import { formatAmount } from '../money'
 import { filterExpenses, toCsv, totalsByCategory } from '../selectors'
-import { CATEGORIES } from '../expense'
-import type { Category } from '../expense'
+import { CATEGORIES, isCategory } from '../expense'
+import { downloadCsv } from '../download'
 import { loadExpenses, saveExpenses } from '../storage'
 import type { Expense } from '../storage'
 
@@ -26,31 +26,39 @@ function monthLabel(month: string): string {
 
 const ALL = 'All'
 
+// DES-006 (RVW-059): the active filter is one `{ month, category }` object, exactly
+// as the design describes — not two independent scalars. "All" is the neutral value.
+type Filter = { month: string; category: string }
+
+function initialFilter(): Filter {
+  return { month: currentMonth(), category: ALL }
+}
+
 export default function Home() {
   const [expenses, setExpenses] = useState<Expense[]>(() => loadExpenses())
-  // DES-006 (REQ-003): ephemeral filters, reset on reload. Default = current month
+  // DES-006 (REQ-003): ephemeral filter, reset on reload. Default = current month
   // and all categories, which keeps the v0.1 "this month" view.
-  const [monthFilter, setMonthFilter] = useState<string>(() => currentMonth())
-  const [categoryFilter, setCategoryFilter] = useState<string>(ALL)
+  const [filter, setFilter] = useState<Filter>(initialFilter)
 
   const months = useMemo(
     // include the active filter month so a selected month never vanishes from the
     // options after a delete (RVW-052)
     () =>
-      [...new Set([currentMonth(), monthFilter === ALL ? '' : monthFilter, ...expenses.map((e) => e.date.slice(0, 7))])]
+      [...new Set([currentMonth(), filter.month === ALL ? '' : filter.month, ...expenses.map((e) => e.date.slice(0, 7))])]
         .filter((month) => month !== '')
         .sort(),
-    [expenses, monthFilter],
+    [expenses, filter.month],
   )
 
   // One filtered view feeds the list, the breakdown, the total and the export.
   const filtered = useMemo(
     () =>
       filterExpenses(expenses, {
-        month: monthFilter === ALL ? undefined : monthFilter,
-        category: categoryFilter === ALL ? undefined : (categoryFilter as Category),
+        month: filter.month === ALL ? undefined : filter.month,
+        // RVW-079: guard the select value with `isCategory` instead of an unchecked cast.
+        category: isCategory(filter.category) ? filter.category : undefined,
       }),
-    [expenses, monthFilter, categoryFilter],
+    [expenses, filter],
   )
   const breakdown = useMemo(() => totalsByCategory(filtered), [filtered])
   const total = useMemo(() => breakdown.reduce((sum, entry) => sum + entry.total, 0), [breakdown])
@@ -68,57 +76,57 @@ export default function Home() {
     setExpenses(remaining)
   }
 
-  // DES-007 (REQ-004): download the filtered rows as CSV.
+  // DES-007 (REQ-004): download the filtered rows as CSV (RVW-060 — side-effect in download.ts).
   function handleExport() {
-    const blob = new Blob([toCsv(filtered)], { type: 'text/csv' })
-    const url = URL.createObjectURL(blob)
-    const link = document.createElement('a')
-    link.href = url
-    link.download = 'expenses.csv'
-    // RVW-048/086: attach before clicking, and revoke on the next task — some
-    // browsers start the download asynchronously and a synchronous revoke aborts it.
-    document.body.append(link)
-    link.click()
-    link.remove()
-    setTimeout(() => URL.revokeObjectURL(url), 0)
+    downloadCsv(toCsv(filtered), 'expenses.csv')
   }
 
   return (
     <main className="app">
       <h1>CalcApp</h1>
       <h2>
-        {monthFilter === ALL
+        {filter.month === ALL
           ? 'All months'
-          : monthFilter === currentMonth()
-            ? `This month — ${monthLabel(monthFilter)}`
-            : monthLabel(monthFilter)}
-        {categoryFilter !== ALL ? ` — ${categoryFilter}` : ''}
+          : filter.month === currentMonth()
+            ? `This month — ${monthLabel(filter.month)}`
+            : monthLabel(filter.month)}
+        {filter.category !== ALL ? ` — ${filter.category}` : ''}
       </h2>
       <p>Total: {formatAmount(total)}</p>
 
       <div className="filters">
-        <label>
-          Month
-          <select value={monthFilter} onChange={(event) => setMonthFilter(event.target.value)}>
-            <option value={ALL}>All months</option>
-            {months.map((month) => (
-              <option key={month} value={month}>
-                {monthLabel(month)}
-              </option>
-            ))}
-          </select>
-        </label>
-        <label>
-          Category
-          <select value={categoryFilter} onChange={(event) => setCategoryFilter(event.target.value)}>
-            <option value={ALL}>All</option>
-            {CATEGORIES.map((name) => (
-              <option key={name} value={name}>
-                {name}
-              </option>
-            ))}
-          </select>
-        </label>
+        {/* RVW-068: the filter controls are a labelled group, not loose selects. */}
+        <fieldset className="filter-controls">
+          <legend>Filter</legend>
+          <label>
+            Month
+            <select
+              value={filter.month}
+              onChange={(event) => setFilter({ ...filter, month: event.target.value })}
+            >
+              <option value={ALL}>All months</option>
+              {months.map((month) => (
+                <option key={month} value={month}>
+                  {monthLabel(month)}
+                </option>
+              ))}
+            </select>
+          </label>
+          <label>
+            Category
+            <select
+              value={filter.category}
+              onChange={(event) => setFilter({ ...filter, category: event.target.value })}
+            >
+              <option value={ALL}>All</option>
+              {CATEGORIES.map((name) => (
+                <option key={name} value={name}>
+                  {name}
+                </option>
+              ))}
+            </select>
+          </label>
+        </fieldset>
         <button type="button" onClick={handleExport}>
           Export CSV
         </button>
@@ -145,13 +153,7 @@ export default function Home() {
         ) : (
           <p>
             No expenses match this filter.{' '}
-            <button
-              type="button"
-              onClick={() => {
-                setMonthFilter(ALL)
-                setCategoryFilter(ALL)
-              }}
-            >
+            <button type="button" onClick={() => setFilter({ month: ALL, category: ALL })}>
               Show all months
             </button>
           </p>
