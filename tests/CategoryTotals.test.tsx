@@ -88,9 +88,9 @@ describe('dashboard render diagnostic (1,000 expenses)', () => {
     const categories: Category[] = ['Food', 'Transport', 'Housing', 'Leisure', 'Other']
     const expenses: StoredExpense[] = []
     for (let i = 0; i < 1000; i += 1) {
-      const month = i % 2 === 0 ? '2026-12' : '2026-11'
+      // all in the current month, so the default filter shows the whole 1,000
       const day = String((i % 28) + 1).padStart(2, '0')
-      expenses.push({ id: `e${i}`, amount: 1 + (i % 50), category: categories[i % categories.length], date: `${month}-${day}` })
+      expenses.push({ id: `e${i}`, amount: 1 + (i % 50), category: categories[i % categories.length], date: `2026-12-${day}` })
     }
     saveExpenses(expenses)
 
