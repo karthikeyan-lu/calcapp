@@ -9,6 +9,7 @@
 
 # ---------- stage 1: build ----------
 FROM node:22-alpine AS build
+ARG SOURCE_COMMIT=unknown
 WORKDIR /app
 COPY package.json package-lock.json ./
 RUN npm ci --no-audit --no-fund
