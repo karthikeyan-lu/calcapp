@@ -1,22 +1,22 @@
 version: 1
-id: PLN-002
-sprint: 2
+id: PLN-003
+sprint: 3
 mode: full
-status: completed                        # set at DELIVER (sprint 2)
-goal: Implement the deferred v0.2 features (edit, filter, CSV export) and clear the remaining v0.1 LOW review findings.
+status: active
+goal: Clear the remaining sprint-2 LOW findings and verify the two deferred NFRs (REQ-102, REQ-104).
 tasks:
-- id: TASK-006
+- id: TASK-007
   order: 1
-  complexity: 5
-  branch: gse/sprint-02/feat/deferred-v0-2-features
-- id: TASK-004
+  complexity: 2
+  branch: gse/sprint-03/feat/low-findings
+- id: TASK-008
   order: 2
   complexity: 1
-  branch: gse/sprint-02/feat/triage-low-findings
+  branch: gse/sprint-03/test/nfr-verification
 budget:
   total: 10
-  consumed: 6                             # TASK-006 (5) + TASK-004 (1)
-  remaining: 4
+  consumed: 0
+  remaining: 10
 workflow:
   expected:
   - collect
@@ -31,24 +31,33 @@ workflow:
   - deliver
   completed:
   - activity: collect
-    completed_at: '2026-12-10T13:51:06Z'
-    notes: sprint-2 inventory (84 project files, v0.2 on main)
+    completed_at: '2026-12-10T14:17:51Z'
+    notes: sprint-3 inventory
   - activity: assess
-    completed_at: '2026-12-10T13:51:06Z'
-    notes: gap analysis — 6/10 goals; pool covers the gaps
+    completed_at: '2026-12-10T14:17:51Z'
+    notes: gaps = 10 LOW findings + REQ-102/104 verification
   - activity: plan
-    completed_at: '2026-12-10T13:51:06Z'
-    notes: sprint 2 planned — 2 tasks, 6 pts (TASK-006, TASK-004)
-  - activity: review
-    completed_at: '2026-12-10T14:05:00Z'
-    notes: sprint-2 review — 47 findings (6 HIGH, 18 MEDIUM, 23 LOW); fix inserted
-  active: deliver
-  pending: []
-  skipped: []
+    completed_at: '2026-12-10T14:17:51Z'
+    notes: sprint 3 — 2 tasks, 3 pts
+  - activity: reqs
+    completed_at: '2026-12-10T14:25:00Z'
+    notes: carried from sprint 2 — no new REQs
+  - activity: tests
+    completed_at: '2026-12-10T14:25:00Z'
+    notes: TST-016 (REQ-102), TST-017 (REQ-104)
+  active: produce
+  pending:
+  - review
+  - deliver
+  skipped:
+  - activity: design
+    reason: no structural decision
+  - activity: preview
+    reason: no new UI
 coherence:
-  last_evaluated: '2026-12-10T13:51:06Z'
+  last_evaluated: '2026-12-10T14:17:51Z'
   scope_changes: []
   alerts: []
 risks: []
-created: '2026-12-10T13:51:06Z'
-updated: '2026-12-10T14:06:43Z'
+created: '2026-12-10T14:17:51Z'
+updated: '2026-12-10T14:17:51Z'
