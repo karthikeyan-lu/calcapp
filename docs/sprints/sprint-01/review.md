@@ -28,7 +28,7 @@ Findings IDs continue past the day-2 review (`docs/review.md`, RVW-1..13): this 
 - **Location:** `src/storage.ts` 30-38 (+ `src/pages/AddExpense.tsx` 19-23), branch `gse/sprint-01/feat/review-findings`
 - **Finding:** the RVW-5 fix turns a throw into an empty `catch` and comments that the in-memory state still shows the expense — but `AddExpense` keeps no state; `Home` re-reads via `loadExpenses()`. On a `setItem` failure the expense is lost from the UI too, so the original symptom persists (only the crash is gone). The claim in `produce-TASK-001.md` is inaccurate.
 - **Suggestion:** surface the failure (return a boolean from `saveExpenses` and show a message / keep the form open) or keep the row in shared state; at minimum correct the comment and the doc's verification claim.
-- **Task:** TASK-001 · **Status:** open · **fixed_by_commit:** ""
+- **Task:** TASK-001 · **Status:** fixed · **fixed_by_commit:** "8df3e93"
 
 ### RVW-015 [MEDIUM] — read-side date guard no longer mirrors the write-side rule
 
@@ -36,7 +36,7 @@ Findings IDs continue past the day-2 review (`docs/review.md`, RVW-1..13): this 
 - **Location:** `src/storage.ts` 14-28 (comment 11-13), branch `gse/sprint-01/feat/review-findings`
 - **Finding:** RVW-4 tightened `validateExpense` to require an ISO `YYYY-MM-DD` date, but `isStoredExpense` still accepts any non-empty string; its "mirrors validateExpense" comment is now false. A stored non-ISO date (or padded legacy value) passes the load guard, renders, and is silently dropped from the month total — the exact bug class RVW-3/4 set out to remove, still reachable on the read side.
 - **Suggestion:** share one predicate (e.g. export `isIsoDate` from `expense.ts`) and use it in both `validateExpense` and `isStoredExpense`; update the comment.
-- **Task:** TASK-001 · **Status:** open · **fixed_by_commit:** ""
+- **Task:** TASK-001 · **Status:** fixed · **fixed_by_commit:** "8df3e93"
 
 ### RVW-016 [MEDIUM] — TASK-001 artefacts falsely trace to deferred REQ-002
 
@@ -44,7 +44,7 @@ Findings IDs continue past the day-2 review (`docs/review.md`, RVW-1..13): this 
 - **Location:** `docs/sprints/sprint-01/produce-TASK-001.md` 11 (+ `test-reports/campaign-2026-12-10-TASK-001.md` 13, `.gse/backlog.yaml` TASK-001)
 - **Finding:** they declare `implements: [REQ-002, REQ-103]`, but nothing implements REQ-002 (no edit route/path/prefilled form) — REQ-002 is deferred by DEC-005. A false trace to a deferred requirement.
 - **Suggestion:** retarget to REQ-103 (origin `derives_from: [RVW-3..RVW-6, GAP-01]`); apply the same fix in the TCP-002 frontmatter and `backlog.yaml` TASK-001.
-- **Task:** TASK-001 · **Status:** open · **fixed_by_commit:** ""
+- **Task:** TASK-001 · **Status:** fixed · **fixed_by_commit:** "b2728b2"
 
 ### RVW-017 [MEDIUM] — coverage baseline falsely implements deferred REQ-101/102/104
 
@@ -52,7 +52,7 @@ Findings IDs continue past the day-2 review (`docs/review.md`, RVW-1..13): this 
 - **Location:** `docs/sprints/sprint-01/coverage.md` 11
 - **Finding:** declares `implements: [REQ-101, REQ-102, REQ-103, REQ-104]`, but it is measured on the v0.1 integration base; REQ-102/104 are deferred (DEC-005) and REQ-101's feature is not on that base. A v0.1 measurement cannot implement v0.2 REQs.
 - **Suggestion:** restrict to REQ-103 or to `derives_from: [TASK-002]` / `implements: []`, and note that REQ-101/102/104 are measured in the sprint that implements them.
-- **Task:** TASK-002 · **Status:** open · **fixed_by_commit:** ""
+- **Task:** TASK-002 · **Status:** fixed · **fixed_by_commit:** "8977f90"
 
 ### RVW-018 [MEDIUM] — REQ-101 measurement not satisfied: TST-004 times the function, not the render
 
@@ -60,7 +60,7 @@ Findings IDs continue past the day-2 review (`docs/review.md`, RVW-1..13): this 
 - **Location:** `tests/selectors.test.ts` 38-51, branch `gse/sprint-01/feat/category-totals`
 - **Finding:** REQ-101's measurement is "seed 1,000 expenses and measure the render of the dashboard (including per-category totals)". TST-004 times only the pure `totalsByCategory` call and never renders `Home` (which also spreads/sorts 1,000 rows and formats each row), so the NFR is not actually exercised.
 - **Suggestion:** add/replace with a test that seeds 1,000 expenses via `saveExpenses`, renders the dashboard with a frozen clock, and asserts wall-clock render < 200 ms.
-- **Task:** TASK-005 · **Status:** open · **fixed_by_commit:** ""
+- **Task:** TASK-005 · **Status:** fixed · **fixed_by_commit:** "14855d7"
 
 ### RVW-019 [MEDIUM] — `design.md` not reconciled with the DEC-005 deferral
 
@@ -68,7 +68,7 @@ Findings IDs continue past the day-2 review (`docs/review.md`, RVW-1..13): this 
 - **Location:** `docs/sprints/sprint-01/design.md` 62, 64, 71-84, 119-122
 - **Finding:** the design still advertises `filterExpenses`, `toCsv` (component table, interface contracts, DES-002) and the `/edit/:id` route + `EditExpense` component as in force, while DEC-005 defers REQ-002/003/004/102/104 and `selectors.ts` ships only `totalsByCategory`. A reader (and `/gse:tests`, `/gse:deliver`) cannot tell which contracts are active.
 - **Suggestion:** annotate `design.md` — mark `filterExpenses`, `toCsv`, `EditExpense` and their interface contracts "deferred per DEC-005" — so the contracts match the delivered surface.
-- **Task:** TASK-003 · **Status:** open · **fixed_by_commit:** ""
+- **Task:** TASK-003 · **Status:** fixed · **fixed_by_commit:** "ea7bc77"
 
 ### RVW-020 [MEDIUM] — TST-006 is not the declared end-to-end flow
 
@@ -76,7 +76,7 @@ Findings IDs continue past the day-2 review (`docs/review.md`, RVW-1..13): this 
 - **Location:** `tests/CategoryTotals.test.tsx` 43-56, branch `gse/sprint-01/feat/category-totals`
 - **Finding:** the strategy defines TST-006 as an e2e flow (render `/`, open `/add`, submit, assert the breakdown updates). The test only checks conditional rendering and never navigates or submits; in the RED commit it passed without the feature. REQ-001's UI round trip is uncovered and pre-existing RVW-10 ("half of the T6 flow unverified") is not closed.
 - **Suggestion:** implement the declared scenario (render `/`, go to `/add`, submit a Food expense, assert the `By category` Food line increases); rename the conditional-render test as the empty-state boundary case.
-- **Task:** TASK-005 · **Status:** open · **fixed_by_commit:** ""
+- **Task:** TASK-005 · **Status:** fixed · **fixed_by_commit:** "14855d7"
 
 ### RVW-021 [MEDIUM] — month total is unlabelled and competes with the per-category totals
 
@@ -84,7 +84,7 @@ Findings IDs continue past the day-2 review (`docs/review.md`, RVW-1..13): this 
 - **Location:** `src/pages/Home.tsx` 35, branch `gse/sprint-01/feat/category-totals`
 - **Finding:** the month total renders as a bare `Total: …` under the `<h1>` with no period label, while the new `By category` block shows a second set of money amounts; nothing ties them together. The approved preview carried a "This month — …" heading precisely to disambiguate, and the preview's own UX note flagged this as MEDIUM.
 - **Suggestion:** restore the month context (e.g. `<h2>This month — {month}</h2>` or `Total for {month}: …`) grouping the total with the breakdown.
-- **Task:** TASK-005 · **Status:** open · **fixed_by_commit:** ""
+- **Task:** TASK-005 · **Status:** fixed · **fixed_by_commit:** "14855d7"
 
 ### RVW-022 [LOW] — month-membership rule duplicated across modules
 
@@ -215,7 +215,7 @@ standard findings — noted inline; kept distinct as integrity findings._
 - **Location:** `src/storage.ts` 30-37 (+ `produce-TASK-001.md` 33-34)
 - **Finding:** the catch comment claims "the in-memory state still shows the expense", but `AddExpense` keeps no state and `Home` re-reads via `loadExpenses()`, so the expense disappears; the doc's manual-verification block asserts an outcome that cannot occur, and the fix silently drops data with no user signal.
 - **Suggestion:** correct the comment + doc; return a success boolean from `saveExpenses` and surface the failure (or keep the row in shared state).
-- **Task:** TASK-001 · **Status:** open · **fixed_by_commit:** ""
+- **Task:** TASK-001 · **Status:** fixed · **fixed_by_commit:** "8df3e93"
 
 ### RVW-037 [HIGH] — "97.29%" is a pre-sprint baseline, and its stated evidence is contradicted by the repo's own report  [AI-INTEGRITY]
 
@@ -223,7 +223,7 @@ standard findings — noted inline; kept distinct as integrity findings._
 - **Location:** `docs/sprints/sprint-01/coverage.md` 19, 34-36, 47-49 (+ commit `91d16bb` trailer)
 - **Finding:** 97.29% is measured on the integration base (no `src/selectors.ts`), yet stored as TASK-002's `code_coverage` and cited as the sprint's figure. Recomputing: the fixed-config worktree = 72/74 = 97.29%, but the report on disk in the main checkout has 7 files (no `main.tsx`) = 98.63% — so the doc's "97.29% in the main checkout" evidence line and the commit trailer are wrong, and the review's confirmation is independent of the artefact it validates.
 - **Suggestion:** re-run coverage on the merged integration branch (with `selectors.ts`) and record that as the released figure; correct the evidence line and commit trailer; make the regression-scan check independent.
-- **Task:** TASK-002 · **Status:** open · **fixed_by_commit:** ""
+- **Task:** TASK-002 · **Status:** fixed · **fixed_by_commit:** "8977f90"
 
 ### RVW-038 [MEDIUM] — coverage config fix exists on exactly one branch  [AI-INTEGRITY]
 
@@ -231,7 +231,7 @@ standard findings — noted inline; kept distinct as integrity findings._
 - **Location:** `vite.config.ts` 12,27 (feat branches / main) vs 11-18,30-35 (test/coverage-baseline)
 - **Finding:** `coverage.include` + the conditional `.worktrees/**` exclude were added only on `test/coverage-baseline`; the two feat branches and main/integration still carry the old config (main-checkout report proves it — `main.tsx` missing). CI / any other branch reports the wrong file set, so "all files accounted for" holds on one branch only.
 - **Suggestion:** land the `vite.config.ts` fix on the integration branch (or a standalone config commit the branches rebase onto) before citing sprint coverage.
-- **Task:** TASK-002 · **Status:** open · **fixed_by_commit:** ""
+- **Task:** TASK-002 · **Status:** fixed · **fixed_by_commit:** "c51245f"
 
 ### RVW-039 [MEDIUM] — plan.yaml budget is internally inconsistent and stale  [AI-INTEGRITY]
 
@@ -239,7 +239,7 @@ standard findings — noted inline; kept distinct as integrity findings._
 - **Location:** `.gse/plan.yaml` 13-34, 64-71, 76
 - **Finding:** the four tasks sum to 10 pts but `budget.consumed: 7` / `remaining: 3`; TASK-005 was added mid-sprint with `+3 pts` yet `consumed` was never updated; `updated` predates its content; `alerts: []` while consumption hits the cap. DEC-005 then justifies the deferral with "within its 10-point budget" — arithmetic the file contradicts (P15 state-integrity).
 - **Suggestion:** recompute `consumed` (10) / `remaining` (0), bump `updated`, re-run coherence; correct DEC-005's budget sentence.
-- **Task:** TASK-003 · **Status:** open · **fixed_by_commit:** ""
+- **Task:** TASK-003 · **Status:** fixed · **fixed_by_commit:** "ea7bc77"
 
 ### RVW-040 [MEDIUM] — DEC-005 cites an "earlier decision" that does not exist  [AI-INTEGRITY]
 
@@ -247,7 +247,7 @@ standard findings — noted inline; kept distinct as integrity findings._
 - **Location:** `.gse/decisions.md` 130-151 (esp. 142)
 - **Finding:** DEC-005's rationale references "the earlier decision to keep v0.2 implementation for a later sprint", but the journal holds only DEC-001..004 — none about deferring v0.2 — and plan.yaml shows a v0.2 task was added mid-sprint. A circular/unsupported justification that makes a scope cut look deliberate.
 - **Suggestion:** state the real basis (sprint goal = quality debt + requirements capture), or add a proper DEC for the deferral.
-- **Task:** TASK-003 · **Status:** open · **fixed_by_commit:** ""
+- **Task:** TASK-003 · **Status:** fixed · **fixed_by_commit:** "ea7bc77"
 
 ### RVW-041 [MEDIUM] — test-strategy misdescribes CI  [AI-INTEGRITY]
 
@@ -255,7 +255,7 @@ standard findings — noted inline; kept distinct as integrity findings._
 - **Location:** `docs/sprints/sprint-01/test-strategy.md` 30 (+ `.github/workflows/ci.yml` 20)
 - **Finding:** the strategy says CI runs `npm run test:run`, but the workflow runs `npm run test:coverage` (plus lint, build). The CI claim is false; ironically CI does run coverage.
 - **Suggestion:** correct the strategy to `lint → test:coverage → build`, and note the `.worktrees` exclude is inert in a fresh CI checkout.
-- **Task:** TASK-002 · **Status:** open · **fixed_by_commit:** ""
+- **Task:** TASK-002 · **Status:** fixed · **fixed_by_commit:** "ea7bc77"
 
 ### RVW-042 [MEDIUM] — complaisance: 5 of 8 approved REQs deferred, artefacts never re-scoped  [AI-INTEGRITY]
 
@@ -263,7 +263,7 @@ standard findings — noted inline; kept distinct as integrity findings._
 - **Location:** `docs/sprints/sprint-01/reqs.md` 42-149 (+ `design.md` 59-84; `decisions.md` 130-151)
 - **Finding:** REQ-002/003/004/102/104 (incl. two `Should`) were approved for v0.2 and marked `Since: sprint 1`, then deferred at scope reconciliation while the sprint was declared "coherent"; no REQ was marked deferred, and design.md still advertises the deferred contracts as in force.
 - **Suggestion:** annotate the five deferred REQs and the design contracts as deferred with the successor-sprint reference, and record why the scope was cut.
-- **Task:** TASK-003 · **Status:** open · **fixed_by_commit:** ""
+- **Task:** TASK-003 · **Status:** fixed · **fixed_by_commit:** "ea7bc77"
 
 ### RVW-043 [MEDIUM] — TST-006 was never RED; the campaign glosses over it  [AI-INTEGRITY]
 
@@ -271,7 +271,7 @@ standard findings — noted inline; kept distinct as integrity findings._
 - **Location:** `docs/sprints/sprint-01/test-reports/campaign-2026-12-10-TASK-005.md` 43 (+ `tests/CategoryTotals.test.tsx` 43-56)
 - **Finding:** the campaign says TST-006 "passed trivially before the feature existed" — i.e. green in the RED commit, so it did not satisfy failing-test-first and proves nothing about REQ-001; the same sentence calls it "strengthened after the red run", which is self-contradictory; it is also mislabelled "e2e flow".
 - **Suggestion:** state plainly that TST-006 was not RED; implement the declared flow so it fails before the feature; or drop the REQ-001 e2e claim.
-- **Task:** TASK-005 · **Status:** open · **fixed_by_commit:** ""
+- **Task:** TASK-005 · **Status:** fixed · **fixed_by_commit:** "14855d7"
 
 ### RVW-044 [MEDIUM] — REQ-101 (Must) "verified" by a tautological timing test; preview asserts an unmeasured <200 ms  [AI-INTEGRITY]
 
@@ -279,7 +279,7 @@ standard findings — noted inline; kept distinct as integrity findings._
 - **Location:** `tests/selectors.test.ts` 37-51 (+ `test-strategy.md` 66-74; `preview.md` 71-76)
 - **Finding:** TST-004 times one O(n) Map pass over 1,000 items, which cannot fail (<1 ms even on slow CI), so it is not a meaningful verification of a `Must` NFR whose metric is the dashboard paint; preview.md asserts the 1,000-expense dashboard "stays under 200 ms" with no measurement behind it.
 - **Suggestion:** measure the render as RVW-018 asks, or downgrade REQ-101 to "not verified this sprint"; delete the unmeasured preview claim.
-- **Task:** TASK-005 · **Status:** open · **fixed_by_commit:** ""
+- **Task:** TASK-005 · **Status:** fixed · **fixed_by_commit:** "14855d7"
 
 ### RVW-045 [LOW] — coverage/strategy overclaim REQ-103 integration coverage  [AI-INTEGRITY]
 
