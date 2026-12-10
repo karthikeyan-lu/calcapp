@@ -43,8 +43,10 @@ Accepted as-is at the PRODUCE closure (2026-12-10).
    button stays outside it, in the `.filters` wrapper.
 4. **`EditExpense` write-time guard** — a new "this expense no longer exists" branch + `role="alert"`
    message (RVW-061), reported rather than silently dropped.
-5. **RVW-090 diagnostic** — uses mixed months *and* sets the month filter to "All" explicitly; its
-   assertion is a direct `li` count, not `getAllByRole` (the a11y-tree walk over 1,000 nodes timed
-   out under coverage), with an explicit 20 s timeout.
+5. **RVW-090/096 diagnostic** — uses mixed months *and* sets the month filter to "All" explicitly;
+   the row-count assertion is scoped to the expenses region and exact (1,000), with an explicit
+   20 s timeout because that renders the 1,000-row list **twice** (default month, then All) — not
+   because of the accessibility tree. (An earlier note wrongly blamed an a11y-tree walk; corrected
+   at FIX per RVW-096.)
 6. **TST-016 timers** — freezes only `Date` (`vi.useFakeTimers({ toFake: ['Date'] })`) so
    `user-event`'s internal delays keep working under a real `setTimeout`.
