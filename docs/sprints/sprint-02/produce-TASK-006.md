@@ -27,7 +27,8 @@ gse:
 
 ## Test evidence
 
-`npm run test:run` → **78 passed / 78**; `npm run lint` → clean. Campaign: `TCP-003`.
+`npm run test:run` → **85/85**; `npm run lint` → clean; **`npm run build` → green** (RVW-080: `build`
+is now part of the PRODUCE/campaign gate — `tsc -b && vite build`). Campaign: `TCP-003`.
 
 ## Manual verification
 

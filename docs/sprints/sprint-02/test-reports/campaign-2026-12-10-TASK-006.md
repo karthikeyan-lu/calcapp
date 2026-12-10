@@ -15,29 +15,27 @@ gse:
 
 # Test Campaign TCP-003 — TASK-006
 
-Command: `npm run test:run` (Vitest) · Branch: `gse/sprint-02/feat/deferred-v0-2-features`
-Result: **78 passed / 78** (12 files) · **100%** pass rate · ESLint clean.
+Gate: `npm run test:run` + `npm run lint` + **`npm run build`** (RVW-080 — build is now part of the gate).
+Branch: `gse/sprint-02/feat/deferred-v0-2-features`
+Result: **85 passed / 85** (12 files) · **100%** · ESLint clean · **`build` green** (`tsc -b` + `vite build`).
 
-## Sprint-2 tests (new)
+## Sprint-2 tests
 
-| TST | Level | Validates | Result |
-|-----|-------|-----------|--------|
-| TST-008 | integration | REQ-002 (edit prefill + save) | ✅ |
-| TST-009 | integration | REQ-002 (invalid edit rejected) | ✅ |
-| TST-010 | unit | REQ-003 (filter by month) | ✅ |
-| TST-011 | unit | REQ-003 (filter by category) | ✅ |
-| TST-012 | integration | REQ-003 (filter controls) | ✅ |
-| TST-013 | unit | REQ-004 (CSV format + header) | ✅ |
-| TST-014 | unit | REQ-004 / RVW-028 (formula injection) | ✅ |
-| TST-015 | integration | REQ-004 (export honours filter) | ✅ |
-
-## Regression (pre-existing, all green)
-
-`Home` tests updated to the new filter semantics (default = current month), `CategoryTotals`,
-`selectors` (TST-001..007), `expense`, `money`, `storage`, `ExpenseForm`, `AddExpense`, `App`.
+| TST | Level | Validates | What it asserts (reinforced at FIX) |
+|-----|-------|-----------|-------------------------------------|
+| TST-008 | integration | REQ-002 | prefill → save → **storage holds the edit AND the dashboard list shows it** |
+| TST-009 | integration | REQ-002 | invalid edit → `role=alert` **+ `aria-invalid`**; storage unchanged |
+| TST-010 | unit | REQ-003 | filter by month |
+| TST-011 | unit | REQ-003 | filter by category |
+| TST-012 | integration | REQ-003 | filter controls restrict the list + total; **filter-specific empty state** |
+| TST-013 | unit | REQ-004 | **two** expenses → header + one **LF-terminated** row each |
+| TST-014 | unit | REQ-004 / RVW-028 | **all four** prefixes `= + - @`; **quote/escape** branch |
+| TST-015 | integration | REQ-004 | export = header + filtered rows; **object URL revoked** |
 
 ## Notes
 
-- Two harness adjustments during the pass: the export test reads the Blob via `FileReader`
-  (jsdom lacks `Blob.text()`); the 1,000-expense diagnostic seeds the current month so the default
-  filter shows the whole list.
+- The campaign previously recorded ✅ statuses not backed by their declared clauses (RVW-082); each test was
+  strengthened to assert its own "Then".
+- jsdom lacks `URL.createObjectURL`/`revokeObjectURL` — the harness stubs them via `vi.stubGlobal` (RVW-086);
+  no `@ts-expect-error`.
+- **Deferred verification (RVW-066/081):** REQ-102 (keyboard-only) and REQ-104 (CSV export timing) have no test yet.
