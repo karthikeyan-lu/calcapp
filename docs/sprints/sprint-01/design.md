@@ -20,6 +20,10 @@ month/category, CSV export (REQ-001..004) — plus their quality requirements
 (REQ-101..104). The v0.1 system (add / list / month total / delete / persistence)
 is unchanged and carried as the baseline.
 
+> **Deferred this sprint (DEC-005):** the `filterExpenses` / `toCsv` interfaces (DES-002), the
+> `/edit/:id` route and the `EditExpense` component are targets for the sprint that implements
+> REQ-002/003/004; `src/selectors.ts` ships only `totalsByCategory` in sprint 1.
+
 ## Architecture Overview
 
 CalcApp is a client-only React 19 single-page app. There is no server, no account and

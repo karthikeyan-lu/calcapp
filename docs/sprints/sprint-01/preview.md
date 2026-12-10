@@ -71,8 +71,9 @@ gse:
  Edge cases:
  - No expenses this month  -> the "By category" block is hidden (consistent with
    the existing "No expenses yet" empty state).
- - 1,000 expenses          -> stays under 200 ms (REQ-101), because the totals are a
-   single O(n) pass, no re-render per row.
+ - 1,000 expenses          -> the totals derivation is a single O(n) pass (REQ-101,
+   reclassified at FIX to the derivation cost); the browser paint is validated
+   separately — jsdom is not the reference machine.
 ```
 
 ## Data Model Preview

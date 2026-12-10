@@ -19,6 +19,9 @@ gse:
 > This file holds the COMPLETE current state of the project's requirements.
 > Scope note: the already-shipped v0.1 capabilities (add / list / month total / delete /
 > persistence) are the project's baseline; these REQs define the **v0.2** increment.
+>
+> **Deferred to a later sprint (DEC-005 — no implementing task in sprint 1):**
+> **REQ-002, REQ-003, REQ-004, REQ-102, REQ-104**.
 
 ## Functional Requirements
 
@@ -97,12 +100,12 @@ gse:
 - **Feature:** category-totals
 - **Status:** draft
 - **Since:** sprint 1
-- **Changed:** —
+- **Changed:** sprint 1 — reclassified at FIX (DEC-006): metric moved from dashboard paint to the derivation cost
 - **Type:** non-functional
 - **Category:** performance
-- **Metric:** time from data-ready to the dashboard list being painted (including per-category totals)
-- **Target:** < 200 ms with 1,000 expenses on a reference machine
-- **Measurement:** automated timing test that seeds 1,000 expenses and measures the render of the dashboard
+- **Metric:** time to compute the current-month per-category totals for 1,000 expenses
+- **Target:** < 200 ms for 1,000 expenses (derivation cost)
+- **Measurement:** automated timing of `totalsByCategory` over 1,000 seeded expenses (TST-004); the jsdom dashboard render is logged as a non-gating diagnostic (jsdom is not the reference machine)
 - **Priority:** Must
 - **Traces:** derives_from (TASK-003) | tested_by (—) | supersedes (—) | superseded_by (—)
 

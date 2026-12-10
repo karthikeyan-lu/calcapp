@@ -7,23 +7,23 @@ current_sprint: 1                      # 0 = pre-first-sprint baseline; PLAN pro
 current_phase: LC02                    # LC00 | LC01 | LC02 | LC03
 
 # Session pause state (set by /gse:pause, cleared by /gse:resume)
-session_paused: true                   # true between /gse:pause and /gse:resume
-pause_checkpoint: "checkpoint-2026-12-10-1109.yaml"  # filename of the active checkpoint
+session_paused: false                  # true between /gse:pause and /gse:resume
+pause_checkpoint: ""                   # filename of the active checkpoint
 # plan_status removed in v0.20.1 — use .gse/plan.yaml `status` field instead
 # (active | completed | abandoned). Fallback file-existence check for pre-v0.20 projects.
 
 health:
-  score: 0.0                           # Composite score 0-10
+  score: 6.31                           # Composite score 0-10
   dimensions:
-    requirements_coverage: 0           # 0-10: % of REQ with linked passing tests
-    test_pass_rate: 0                  # 0-10: % of tests passing
-    design_debt: 0                     # 0-10: inverse of known shortcuts
-    review_findings: 0                 # 0-10: ratio of resolved findings
-    complexity_budget: 0               # 0-10: budget consumption ratio
-    traceability: 0                    # 0-10: % of artefacts with traces
-    git_hygiene: 0                     # 0-10: branch health
-    ai_integrity: 0                    # 0-10: unverified assertions, engagement
-  last_computed: ""                    # ISO 8601 timestamp
+    requirements_coverage: 3.75
+    test_pass_rate: 10.0
+    design_debt: 10.0
+    review_findings: 5.2
+    complexity_budget: 0.0
+    traceability: 5.0
+    git_hygiene: 8.0
+    ai_integrity: 8.5
+  last_computed: "2026-12-10T13:37:36Z"
 
 # (Sprint complexity budget lives in plan.yaml.budget, per gse-orchestrator.md Sprint Plan
 # Maintenance. Micro mode — no plan.yaml — has no budget by design.
@@ -33,7 +33,7 @@ health:
 # Incremented: Gate decision accepted without modification, single-word confirmation of artefact
 # Reset to 0: user selects Discuss, asks why, modifies proposal, rejects option, or checkpoint triggers
 # Writes go through tools/counters.py (incr/reset) — never hand-edit (see counters_last_write below)
-consecutive_acceptances: 5             # primary counter — triggers pushback at threshold (beginner=3, intermediate=5, expert=8)
+consecutive_acceptances: 6             # primary counter — triggers pushback at threshold (beginner=3, intermediate=5, expert=8)
 pushback_dismissed: 0                  # times user chose "Everything looks good" — if >=2, suppress for rest of sprint
 
 # P16 root-cause discipline — see spec P16 "Root-Cause Discipline before patching" for rules
@@ -45,7 +45,7 @@ fix_attempts_on_current_symptom: 0     # triggers devil-advocate escalation at t
 # Deterministic integrity-counter ledger (P15/P16) — stamped by tools/counters.py on every
 # incr/reset of the three counters above. `counters.py health` compares it against
 # activity_history to flag >= 5 transitions without any counter write (backstop, run at go/resume).
-counters_last_write: "2026-12-10T11:08:57.445259Z"                # ISO 8601 — last integrity-counter write by counters.py
+counters_last_write: "2026-12-10T13:22:50.455327Z"                # ISO 8601 — last integrity-counter write by counters.py
 
 # P6 scope reconciliation — recorded at start of creator activities (produce, task)
 # Used at closure to compute `git diff --name-status <sha>..HEAD` and detect scope drift
@@ -79,10 +79,18 @@ profile_drift_signals: {}              # map of { dimension → { observations: 
 # At each sprint close, /gse:compound Axe 2 summarizes raw observations
 # into condensed trend entries (but does NOT purge them) — this keeps
 # the ledger bounded in size while preserving historical signal.
-workflow_observations: []              # list of { axis, moment, observation, evidence, severity, timestamp, sprint, summarized: bool }
+workflow_observations:
+  - axis: workflow_health
+    moment: "closure:/gse:review"
+    observation: "33 findings (2 HIGH/15 MEDIUM/16 LOW); all four produced tasks -> fixing; health 4.78"
+    evidence: "docs/sprints/sprint-01/review.md"
+    severity: high
+    timestamp: "2026-12-10T13:34:00Z"
+    sprint: 1
+    summarized: false
 
-last_activity: "/gse:preview"       # e.g., /gse:produce
-last_activity_timestamp: "2026-12-10T11:08:57Z"  # ISO 8601 timestamp
+last_activity: "/gse:review"       # e.g., /gse:produce
+last_activity_timestamp: "2026-12-10T13:34:00Z"  # ISO 8601 timestamp
 
 # Per-activity completion history (appended by orchestrator at each transition).
 # Authoritative source for `workflow.completed[*].completed_at` in `.gse/plan.yaml`.
@@ -90,8 +98,13 @@ last_activity_timestamp: "2026-12-10T11:08:57Z"  # ISO 8601 timestamp
 activity_history: []                   # list of { activity, completed_at, sprint, notes } — scoped to current sprint
 
 # Stale sprint detection (complexity/session-based, not calendar-based)
-sessions_without_progress: 0           # incremented each /gse:go or /gse:resume with no TASK status change
-task_status_snapshot: {}               # map TASK-id → status at the end of the last /gse:go or /gse:resume — comparison source for sessions_without_progress
+sessions_without_progress: 0           # first session for this snapshot — reset
+task_status_snapshot:
+  TASK-003: planned
+  TASK-001: planned
+  TASK-002: planned
+  TASK-004: open
+  TASK-005: planned  # map TASK-id -> status at the end of the last /gse:go or /gse:resume
 
 # Review findings counter (used by hooks)
 review_findings_open: 0

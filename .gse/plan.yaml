@@ -30,8 +30,8 @@ tasks:
 
 budget:
   total: 10                               # from config.yaml complexity.budget_per_sprint
-  consumed: 0                             # sum of completed task complexity
-  remaining: 10                           # total - consumed
+  consumed: 10                            # 4 tasks produced (3+3+3+1)
+  remaining: 0                            # total - consumed
 
 workflow:
   expected: [collect, assess, plan, reqs, design, preview, tests, produce, review, deliver]
@@ -54,8 +54,14 @@ workflow:
     - activity: preview
       completed_at: "2026-12-10T11:40:00Z"
       notes: "static preview approved — dashboard per-category totals (TASK-005); TASK-005 added to sprint"
-  active: tests
-  pending: [produce, review, deliver]
+    - activity: review
+      completed_at: "2026-12-10T13:30:00Z"
+      notes: "33 findings (2 HIGH, 15 MEDIUM, 16 LOW); fix inserted"
+    - activity: tests
+      completed_at: "2026-12-10T11:50:00Z"
+      notes: "test strategy approved — TST-001..007 (unit/integration/e2e/performance/policy)"
+  active: fix
+  pending: [deliver]
   skipped: []
 
 coherence:
