@@ -7,7 +7,7 @@ gse:
   traces:
     derives_from: [PLN-001]
     decided_by: []
-  status: seeded
+  status: draft                        # adopted from the seeded file at sprint-2 REQS
   carried_from: 1                       # written by /gse:compound consolidation
   created: "2026-12-10"
   updated: "2026-12-10"
