@@ -3,7 +3,7 @@ gse:
   type: test
   sprint: 2
   branch: gse/sprint-02/integration
-  status: seeded
+  status: draft                        # adopted at sprint-2 TESTS
   carried_from: 1
   created: "2026-12-10"
   updated: "2026-12-10"
@@ -15,7 +15,64 @@ gse:
 
 # Test Definitions — Sprint 2 (seeded — strategy carried over)
 
-## Test Strategy` and `## Test Data` carry over.
+## Test Strategy` and `## Integration Tests
+
+### TST-008 — editing prefills and saves an expense
+
+- **Validates:** REQ-002
+- **Components:** EditExpense + ExpenseForm + storage
+- **Given:** a stored expense 42.50 Food dated 2026-12-01
+- **When:** I open `/edit/<that id>`, change it to 50.00 Transport 2026-11-15, Save
+- **Then:** the dashboard list shows 50.00 Transport 2026-11-15 and storage holds exactly that
+- **Level:** integration
+
+### TST-009 — an invalid edit is rejected and nothing changes
+
+- **Validates:** REQ-002
+- **Given:** a stored expense; **When:** I set the amount to 0 and Save
+- **Then:** a message appears on the amount field (`aria-invalid`), storage is unchanged
+- **Level:** integration
+
+### TST-012 — filter controls restrict the list and the total
+
+- **Validates:** REQ-003
+- **Given:** expenses in Nov 2026 and Dec 2026; **When:** I filter to December 2026
+- **Then:** only December expenses are listed and the total counts only those
+- **Level:** integration
+
+### TST-015 — CSV export honours the active filter
+
+- **Validates:** REQ-004
+- **Given:** a filter is active; **When:** I click Export
+- **Then:** the downloaded CSV contains only the filtered rows (header + rows)
+- **Level:** integration
+
+## Unit Tests
+
+### TST-010 — filterExpenses by month
+
+- **Validates:** REQ-003 · **Component:** `src/selectors.ts` → `filterExpenses`
+- **Then:** only expenses whose month matches are returned; unset month = no restriction
+- **Level:** unit
+
+### TST-011 — filterExpenses by category
+
+- **Validates:** REQ-003 · **Given:** mixed categories, filter `Food` → only Food rows
+- **Level:** unit
+
+### TST-013 — toCsv format and header
+
+- **Validates:** REQ-004 · **Given:** two expenses → `amount,category,date` header + one line each (ISO)
+- **Edge cases:** empty input → header only
+- **Level:** unit
+
+### TST-014 — toCsv neutralises spreadsheet formula injection
+
+- **Validates:** REQ-004, RVW-028 · **Given:** a value beginning `=` `+` `-` `@`
+- **Then:** the cell is prefixed so it is not evaluated as a formula
+- **Level:** unit
+
+## Test Data` carry over.
 
 ## Test Strategy
 
@@ -27,6 +84,63 @@ gse:
 - **Alternative considered:** test everything through the rendered UI only (skip the pure unit layer). Consequences — **Now:** fewer files, but every derivation is coupled to the DOM and the 1,000-expense perf check becomes slow/flaky; **3 months:** derived views (charts, summaries) each need a new brittle UI test; **1 year:** the domain layer stays untested on its own, slowing refactors. Rejected: the extract-to-`selectors` decision (DEC-004) exists precisely to avoid this.
 - **Revisit when:** a new domain/sub-domain appears; a security-sensitive module is introduced (none today — offline, no auth); a HIGH quality gap opens; or the lifecycle mode changes.
 - **CI:** `.github/workflows/ci.yml` runs `npm run lint` → `npm run test:coverage` → `npm run build` on every push/PR (Node 22). In a fresh CI checkout the `.worktrees/**` exclude is inert.
+
+## Integration Tests
+
+### TST-008 — editing prefills and saves an expense
+
+- **Validates:** REQ-002
+- **Components:** EditExpense + ExpenseForm + storage
+- **Given:** a stored expense 42.50 Food dated 2026-12-01
+- **When:** I open `/edit/<that id>`, change it to 50.00 Transport 2026-11-15, Save
+- **Then:** the dashboard list shows 50.00 Transport 2026-11-15 and storage holds exactly that
+- **Level:** integration
+
+### TST-009 — an invalid edit is rejected and nothing changes
+
+- **Validates:** REQ-002
+- **Given:** a stored expense; **When:** I set the amount to 0 and Save
+- **Then:** a message appears on the amount field (`aria-invalid`), storage is unchanged
+- **Level:** integration
+
+### TST-012 — filter controls restrict the list and the total
+
+- **Validates:** REQ-003
+- **Given:** expenses in Nov 2026 and Dec 2026; **When:** I filter to December 2026
+- **Then:** only December expenses are listed and the total counts only those
+- **Level:** integration
+
+### TST-015 — CSV export honours the active filter
+
+- **Validates:** REQ-004
+- **Given:** a filter is active; **When:** I click Export
+- **Then:** the downloaded CSV contains only the filtered rows (header + rows)
+- **Level:** integration
+
+## Unit Tests
+
+### TST-010 — filterExpenses by month
+
+- **Validates:** REQ-003 · **Component:** `src/selectors.ts` → `filterExpenses`
+- **Then:** only expenses whose month matches are returned; unset month = no restriction
+- **Level:** unit
+
+### TST-011 — filterExpenses by category
+
+- **Validates:** REQ-003 · **Given:** mixed categories, filter `Food` → only Food rows
+- **Level:** unit
+
+### TST-013 — toCsv format and header
+
+- **Validates:** REQ-004 · **Given:** two expenses → `amount,category,date` header + one line each (ISO)
+- **Edge cases:** empty input → header only
+- **Level:** unit
+
+### TST-014 — toCsv neutralises spreadsheet formula injection
+
+- **Validates:** REQ-004, RVW-028 · **Given:** a value beginning `=` `+` `-` `@`
+- **Then:** the cell is prefixed so it is not evaluated as a formula
+- **Level:** unit
 
 ## Test Data` carry over.
 
@@ -125,6 +239,63 @@ gse:
 - **Traces:**
   - enforces: [DEC-004, DES-002]
 - **Level:** policy
+
+## Integration Tests
+
+### TST-008 — editing prefills and saves an expense
+
+- **Validates:** REQ-002
+- **Components:** EditExpense + ExpenseForm + storage
+- **Given:** a stored expense 42.50 Food dated 2026-12-01
+- **When:** I open `/edit/<that id>`, change it to 50.00 Transport 2026-11-15, Save
+- **Then:** the dashboard list shows 50.00 Transport 2026-11-15 and storage holds exactly that
+- **Level:** integration
+
+### TST-009 — an invalid edit is rejected and nothing changes
+
+- **Validates:** REQ-002
+- **Given:** a stored expense; **When:** I set the amount to 0 and Save
+- **Then:** a message appears on the amount field (`aria-invalid`), storage is unchanged
+- **Level:** integration
+
+### TST-012 — filter controls restrict the list and the total
+
+- **Validates:** REQ-003
+- **Given:** expenses in Nov 2026 and Dec 2026; **When:** I filter to December 2026
+- **Then:** only December expenses are listed and the total counts only those
+- **Level:** integration
+
+### TST-015 — CSV export honours the active filter
+
+- **Validates:** REQ-004
+- **Given:** a filter is active; **When:** I click Export
+- **Then:** the downloaded CSV contains only the filtered rows (header + rows)
+- **Level:** integration
+
+## Unit Tests
+
+### TST-010 — filterExpenses by month
+
+- **Validates:** REQ-003 · **Component:** `src/selectors.ts` → `filterExpenses`
+- **Then:** only expenses whose month matches are returned; unset month = no restriction
+- **Level:** unit
+
+### TST-011 — filterExpenses by category
+
+- **Validates:** REQ-003 · **Given:** mixed categories, filter `Food` → only Food rows
+- **Level:** unit
+
+### TST-013 — toCsv format and header
+
+- **Validates:** REQ-004 · **Given:** two expenses → `amount,category,date` header + one line each (ISO)
+- **Edge cases:** empty input → header only
+- **Level:** unit
+
+### TST-014 — toCsv neutralises spreadsheet formula injection
+
+- **Validates:** REQ-004, RVW-028 · **Given:** a value beginning `=` `+` `-` `@`
+- **Then:** the cell is prefixed so it is not evaluated as a formula
+- **Level:** unit
 
 ## Test Data
 
