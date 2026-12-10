@@ -42,6 +42,9 @@ workflow:
     - activity: assess
       completed_at: "2026-12-10T11:00:21Z"
       notes: "gap analysis — 4 candidate tasks created in pool (GAP-01..04)"
+    - activity: fix
+      completed_at: "2026-12-10T13:38:06Z"
+      notes: "17 HIGH/MEDIUM findings fixed; 4 tasks -> done; 16 LOW remain (non-blocking)"
     - activity: plan
       completed_at: "2026-12-10T11:10:00Z"
       notes: "sprint 1 planned — 3 tasks, 7 pts (TASK-003, TASK-001, TASK-002)"
@@ -60,8 +63,8 @@ workflow:
     - activity: tests
       completed_at: "2026-12-10T11:50:00Z"
       notes: "test strategy approved — TST-001..007 (unit/integration/e2e/performance/policy)"
-  active: fix
-  pending: [deliver]
+  active: deliver
+  pending: []
   skipped: []
 
 coherence:
