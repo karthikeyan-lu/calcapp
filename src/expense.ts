@@ -37,9 +37,16 @@ export function validateExpense(input: ExpenseInput): ValidationResult {
     return { ok: false, field: 'category', message: 'Category is required' }
   }
 
-  if (input.date.trim() === '') {
+  // RVW-3 / RVW-4: trim the date and require an ISO calendar date, so a padded or
+  // non-ISO value cannot be stored and then silently dropped from the monthly total.
+  const date = input.date.trim()
+  if (date === '') {
     return { ok: false, field: 'date', message: 'Date is required' }
   }
 
-  return { ok: true, value: { amount, category: input.category, date: input.date } }
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) {
+    return { ok: false, field: 'date', message: 'Date must be YYYY-MM-DD' }
+  }
+
+  return { ok: true, value: { amount, category: input.category, date } }
 }

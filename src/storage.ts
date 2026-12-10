@@ -27,12 +27,23 @@ function isStoredExpense(value: unknown): value is Expense {
   )
 }
 
+// RVW-5: storage can be unavailable (quota exceeded, private mode, blocked
+// cookies). Neither operation may throw — a throw in the add flow lost the expense.
 export function saveExpenses(expenses: readonly ExpenseDraft[]): void {
-  localStorage.setItem(STORAGE_KEY, JSON.stringify(expenses))
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(expenses))
+  } catch {
+    // Nothing to persist; the in-memory state still shows the expense.
+  }
 }
 
 export function loadExpenses(): Expense[] {
-  const raw = localStorage.getItem(STORAGE_KEY)
+  let raw: string | null
+  try {
+    raw = localStorage.getItem(STORAGE_KEY)
+  } catch {
+    return []
+  }
   if (raw === null) return []
 
   let parsed: unknown
