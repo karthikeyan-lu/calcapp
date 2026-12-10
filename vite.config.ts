@@ -9,7 +9,13 @@ const nodeWebStorageOff = process.allowedNodeEnvironmentFlags.has('--no-experime
   : []
 
 // GSE-One works in `.worktrees/` (one folder per task): their tests are copies, not yours.
-const notYourCode = [...configDefaults.exclude, '.worktrees/**', '.gse-sandbox/**']
+// But when this project IS one of those worktrees, `.worktrees/**` matches the whole
+// project root and silently zeroes the report — so only exclude it from the main checkout.
+const insideWorktree = process.cwd().split(/[\\/]/).includes('.worktrees')
+const notYourCode = [
+  ...configDefaults.exclude,
+  ...(insideWorktree ? [] : ['.worktrees/**', '.gse-sandbox/**']),
+]
 
 export default defineConfig({
   plugins: [react()],
@@ -24,6 +30,11 @@ export default defineConfig({
     css: true,
     execArgv: nodeWebStorageOff,
     exclude: notYourCode,
-    coverage: { exclude: notYourCode },
+    coverage: {
+      // v8 reports only the files a test imports unless `include` names the whole
+      // source tree — without it the table is empty and files are unaccounted for.
+      include: ['src/**/*.{ts,tsx}'],
+      exclude: notYourCode,
+    },
   },
 })
