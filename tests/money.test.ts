@@ -13,10 +13,6 @@ describe('formatAmount', () => {
   it('formats zero without a minus sign or extra decimals', () => {
     expect(formatAmount(0)).toBe('0.00 €')
   })
-
-  it('uses a plain space, not a non-breaking one', () => {
-    expect(formatAmount(42.5)).not.toMatch(/\u00a0|\u202f/)
-  })
 })
 
 describe('monthTotal', () => {

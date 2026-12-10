@@ -1,6 +1,9 @@
+import { Link } from 'react-router'
 import { useMemo, useState } from 'react'
 import { formatAmount } from '../money'
-import { totalsByCategory } from '../selectors'
+import { filterExpenses, toCsv, totalsByCategory } from '../selectors'
+import { CATEGORIES } from '../expense'
+import type { Category } from '../expense'
 import { loadExpenses, saveExpenses } from '../storage'
 import type { Expense } from '../storage'
 
@@ -16,28 +19,47 @@ const MONTHS = [
   'July', 'August', 'September', 'October', 'November', 'December',
 ]
 
-// RVW-021: label the period so the month total is distinguishable from the
-// per-category amounts below it (plain lookup — no Intl, matching src/money.ts).
 function monthLabel(month: string): string {
   const [year, monthNumber] = month.split('-')
   return `${MONTHS[Number(monthNumber) - 1]} ${year}`
 }
 
+const ALL = 'All'
+
 export default function Home() {
   const [expenses, setExpenses] = useState<Expense[]>(() => loadExpenses())
-  const month = currentMonth()
-  // Derive the total and the breakdown from one computation, so they can never
-  // disagree and the work is not repeated per render (RVW-023).
-  const breakdown = useMemo(() => totalsByCategory(expenses, month), [expenses, month])
+  // DES-006 (REQ-003): ephemeral filters, reset on reload. Default = current month
+  // and all categories, which keeps the v0.1 "this month" view.
+  const [monthFilter, setMonthFilter] = useState<string>(() => currentMonth())
+  const [categoryFilter, setCategoryFilter] = useState<string>(ALL)
+
+  const months = useMemo(
+    // include the active filter month so a selected month never vanishes from the
+    // options after a delete (RVW-052)
+    () =>
+      [...new Set([currentMonth(), monthFilter === ALL ? '' : monthFilter, ...expenses.map((e) => e.date.slice(0, 7))])]
+        .filter((month) => month !== '')
+        .sort(),
+    [expenses, monthFilter],
+  )
+
+  // One filtered view feeds the list, the breakdown, the total and the export.
+  const filtered = useMemo(
+    () =>
+      filterExpenses(expenses, {
+        month: monthFilter === ALL ? undefined : monthFilter,
+        category: categoryFilter === ALL ? undefined : (categoryFilter as Category),
+      }),
+    [expenses, monthFilter, categoryFilter],
+  )
+  const breakdown = useMemo(() => totalsByCategory(filtered), [filtered])
   const total = useMemo(() => breakdown.reduce((sum, entry) => sum + entry.total, 0), [breakdown])
   const newestFirst = useMemo(
-    () => [...expenses].sort((a, b) => b.date.localeCompare(a.date)),
-    [expenses],
+    () => [...filtered].sort((a, b) => b.date.localeCompare(a.date)),
+    [filtered],
   )
 
   function handleDelete(id: string | undefined) {
-    // A stored row without an id cannot be told apart from another one, so there
-    // is nothing safe to delete.
     if (id === undefined) return
     if (!window.confirm('Delete this expense?')) return
 
@@ -46,11 +68,63 @@ export default function Home() {
     setExpenses(remaining)
   }
 
+  // DES-007 (REQ-004): download the filtered rows as CSV.
+  function handleExport() {
+    const blob = new Blob([toCsv(filtered)], { type: 'text/csv' })
+    const url = URL.createObjectURL(blob)
+    const link = document.createElement('a')
+    link.href = url
+    link.download = 'expenses.csv'
+    // RVW-048/086: attach before clicking, and revoke on the next task — some
+    // browsers start the download asynchronously and a synchronous revoke aborts it.
+    document.body.append(link)
+    link.click()
+    link.remove()
+    setTimeout(() => URL.revokeObjectURL(url), 0)
+  }
+
   return (
     <main className="app">
       <h1>CalcApp</h1>
-      <h2>This month — {monthLabel(month)}</h2>
+      <h2>
+        {monthFilter === ALL
+          ? 'All months'
+          : monthFilter === currentMonth()
+            ? `This month — ${monthLabel(monthFilter)}`
+            : monthLabel(monthFilter)}
+        {categoryFilter !== ALL ? ` — ${categoryFilter}` : ''}
+      </h2>
       <p>Total: {formatAmount(total)}</p>
+
+      <div className="filters">
+        <label>
+          Month
+          <select value={monthFilter} onChange={(event) => setMonthFilter(event.target.value)}>
+            <option value={ALL}>All months</option>
+            {months.map((month) => (
+              <option key={month} value={month}>
+                {monthLabel(month)}
+              </option>
+            ))}
+          </select>
+        </label>
+        <label>
+          Category
+          <select value={categoryFilter} onChange={(event) => setCategoryFilter(event.target.value)}>
+            <option value={ALL}>All</option>
+            {CATEGORIES.map((name) => (
+              <option key={name} value={name}>
+                {name}
+              </option>
+            ))}
+          </select>
+        </label>
+        <button type="button" onClick={handleExport}>
+          Export CSV
+        </button>
+        <span className="export-note">— exports the {filtered.length} filtered row(s)</span>
+      </div>
+
       {breakdown.length > 0 ? (
         <section aria-labelledby="by-category-heading">
           <h2 id="by-category-heading">By category</h2>
@@ -64,19 +138,41 @@ export default function Home() {
           </ul>
         </section>
       ) : null}
-      {expenses.length === 0 ? (
-        <p>No expenses yet</p>
+
+      {filtered.length === 0 ? (
+        expenses.length === 0 ? (
+          <p>No expenses yet</p>
+        ) : (
+          <p>
+            No expenses match this filter.{' '}
+            <button
+              type="button"
+              onClick={() => {
+                setMonthFilter(ALL)
+                setCategoryFilter(ALL)
+              }}
+            >
+              Show all months
+            </button>
+          </p>
+        )
       ) : (
         <section aria-labelledby="expenses-heading">
           <h2 id="expenses-heading">Expenses (newest first)</h2>
           <ul>
             {newestFirst.map((expense, index) => (
-              // RVW-024: a stored row may carry no id — fall back to a stable key.
               <li key={expense.id ?? `${expense.date}-${index}`}>
                 {formatAmount(expense.amount)} — {expense.category} — {expense.date}{' '}
+                {expense.id !== undefined ? (
+                  <Link
+                    to={`/edit/${expense.id}`}
+                    aria-label={`Edit ${expense.category} expense of ${formatAmount(expense.amount)} on ${expense.date}`}
+                  >
+                    Edit
+                  </Link>
+                ) : null}{' '}
                 <button
                   type="button"
-                  // RVW-034: distinguish each row's Delete for keyboard/screen-reader users.
                   aria-label={`Delete ${expense.category} expense of ${formatAmount(expense.amount)} on ${expense.date}`}
                   onClick={() => handleDelete(expense.id)}
                 >
