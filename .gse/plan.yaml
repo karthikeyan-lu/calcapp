@@ -51,16 +51,18 @@ workflow:
   - activity: review
     completed_at: '2026-12-10T14:28:21Z'
     notes: 15 findings (1 HIGH, 4 MEDIUM, 10 LOW) -> fix inserted
-  active: fix
-  pending:
-  - deliver
+  - activity: fix
+    completed_at: '2026-12-10T14:32:51Z'
+    notes: 15/15 findings fixed across both branches; build+tests+lint green
+  active: deliver
+  pending: []
   skipped:
   - activity: design
     reason: no structural decision
   - activity: preview
     reason: no new UI
 coherence:
-  last_evaluated: '2026-12-10T14:28:21Z'
+  last_evaluated: '2026-12-10T14:32:51Z'
   scope_changes:
   - at: '2026-12-10T14:28:21Z'
     trigger: review
@@ -68,4 +70,4 @@ coherence:
   alerts: []
 risks: []
 created: '2026-12-10T14:17:51Z'
-updated: '2026-12-10T14:28:21Z'
+updated: '2026-12-10T14:32:51Z'

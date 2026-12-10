@@ -95,10 +95,10 @@ items:
     - RVW-079
     - RVW-090
   acceptance_criteria: ''
-  status: fixing
+  status: done
   requires_review: true
   delivered_at: null
-  completed_at: null
+  completed_at: '2026-12-10T14:32:51Z'
   origin: review
   origin_ref: docs/sprints/sprint-02/review.md
   git:
@@ -117,7 +117,8 @@ items:
     code_coverage: 99.39
     summary: 92/92 tests; build+lint green; 99.39% stmts
   created: '2026-12-10T14:17:51Z'
-  updated: '2026-12-10T14:28:21Z'
+  updated: '2026-12-10T14:32:51Z'
+  review_findings_fixed: 10
 - id: TASK-008
   title: Verify REQ-102 (keyboard-only) and REQ-104 (CSV export timing)
   description: ''
@@ -133,10 +134,10 @@ items:
     - RVW-066
     - RVW-081
   acceptance_criteria: ''
-  status: fixing
+  status: done
   requires_review: false
   delivered_at: null
-  completed_at: null
+  completed_at: '2026-12-10T14:32:51Z'
   origin: review
   origin_ref: docs/sprints/sprint-02/review.md
   git:
@@ -155,4 +156,5 @@ items:
     code_coverage: 99.37
     summary: 90/90 tests; build+lint green; REQ-102/104 verified
   created: '2026-12-10T14:17:51Z'
-  updated: '2026-12-10T14:28:21Z'
+  updated: '2026-12-10T14:32:51Z'
+  review_findings_fixed: 5

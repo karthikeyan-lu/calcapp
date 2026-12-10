@@ -3,7 +3,7 @@ gse:
   type: review
   sprint: 3
   branch: gse/sprint-03/integration
-  status: done
+  status: fixed                           # all findings resolved at FIX
   created: "2026-12-10"
   updated: "2026-12-10"
   traces:
@@ -38,6 +38,7 @@ a sprint-2 fix. → **FIX is required.**
 ## HIGH findings
 
 ### RVW-095 [HIGH] [AI-INTEGRITY] — the "merged integration baseline" report is fabricated
+- **Status:** fixed (feat/low-findings)
 `docs/sprints/sprint-03/test-reports/campaign-2026-12-10-integration.md` · **TASK-007**
 
 The report claims "one full-suite run of the merged `main` baseline plus the sprint-3
@@ -53,6 +54,7 @@ DELIVER; or merge now and re-run. Do **not** present it as the merged baseline.
 ## MEDIUM findings
 
 ### RVW-094 [MEDIUM] — `EditExpense` freezes the row at mount (regression of RVW-078/089)
+- **Status:** fixed (feat/low-findings)
 `src/pages/EditExpense.tsx:13` · **TASK-007**
 
 Resolving the expense in a lazy `useState` initializer freezes it at mount, so a
@@ -63,6 +65,7 @@ through the app's own links; untested). **Fix:** keep the row reactive to `id` (
 `useMemo`) while still reading the current list inside `handleSave`.
 
 ### RVW-096 [MEDIUM] [AI-INTEGRITY] — RVW-090 diagnostic: false rationale + loosened, unscoped assertion
+- **Status:** fixed (feat/low-findings)
 `tests/CategoryTotals.test.tsx:99-110` · **TASK-007**
 
 The reported reason (the `getAllByRole` a11y walk "dominates the run and times out under
@@ -76,6 +79,7 @@ labelled "non-gating" although it does gate. **Fix:** scope and tighten the asse
 honestly, and delete the false "a11y walk" rationale from `produce.md`.
 
 ### RVW-097 [MEDIUM] [AI-INTEGRITY] — the keyboard test's "no mouse" claim is false
+- **Status:** fixed (nfr-verification)
 `tests/keyboard.test.tsx:60,78` · **TASK-008**
 
 `@testing-library/user-event`'s `type()` runs `await this.click(element)` first, so
@@ -85,6 +89,7 @@ never reaches Amount by Tab at all. The file header and the campaign claim "no m
 reword the claim to match what `type` does.
 
 ### RVW-098 [MEDIUM] — "focus is visibly indicated" is not verified
+- **Status:** fixed (nfr-verification)
 `tests/keyboard.test.tsx:27` · **TASK-008**
 
 TST-016 case 1 is named "…with a visible focus" and REQ-102's Target says "focus is visibly
@@ -96,17 +101,20 @@ record the "visible focus" clause as a known, non-verified limit and soften the 
 ## LOW findings
 
 ### RVW-099 [LOW] — Category selection step is a no-op and unasserted
+- **Status:** fixed (nfr-verification)
 `tests/keyboard.test.tsx:57-60` · **TASK-008.** `user-event`'s `ArrowDown` handling applies
 only to `input[type=radio]`; it (and jsdom) do nothing on a `<select>`, so the Category never
 changes, and the test asserts only `{ amount, date }`. **Fix:** assert the saved `category`
 (and change it in a way that works), or drop the misleading step.
 
 ### RVW-100 [LOW] — Component Diagram omits `Sel --> Money`
+- **Status:** fixed (feat/low-findings)
 `docs/sprints/sprint-03/design.md:57` · **TASK-007.** `src/selectors.ts` imports `inMonth`
 from `src/money.ts`, but the diagram lists `Sel --> Exp` only — the same class of missing
 edge RVW-058 was raised to close. **Fix:** add `Sel --> Money`.
 
 ### RVW-101 [LOW] — Interface Contracts drift from the code
+- **Status:** fixed (feat/low-findings)
 `docs/sprints/sprint-03/design.md:84-89` · **TASK-007.** Contracts still say
 `saveExpenses(expenses: Expense[]): void` (the code returns `boolean`, relied on by
 RVW-047/087) and `filterExpenses(expenses: Expense[]): Expense[]` / `toCsv(expenses:
@@ -114,23 +122,27 @@ Expense[]): string` (the code is generic over `readonly ExpenseDraft`). **Fix:**
 real signatures.
 
 ### RVW-102 [LOW] — `App.css` focus comment contradicts `:focus-visible`
+- **Status:** fixed (feat/low-findings)
 `src/App.css:61` · **TASK-007.** The comment says one ring "for every interactive element,
 mouse and keyboard alike", but `:focus-visible` deliberately suppresses the ring on
 pointer-initiated focus. **Fix:** reword to "keyboard-initiated focus", or use `:focus`.
 
 ### RVW-103 [LOW] — nfr branch `test-strategy.md` still says REQ-102/104 are "deferred"
+- **Status:** fixed (nfr-verification)
 `docs/sprints/sprint-03/test-strategy.md:85` · **TASK-008.** On the nfr branch the Notes still
 say the verification is "deferred … not yet verified", while the same branch's `reqs.md` marks
 both `tested_by` TST-016/TST-017 and the campaign says both pass — the branch asserts both
 "deferred" and "verified". **Fix:** apply the "formerly-deferred" wording on this branch too.
 
 ### RVW-104 [LOW] — low-findings branch asserts a cross-branch dependency it cannot satisfy
+- **Status:** fixed (feat/low-findings)
 `docs/sprints/sprint-03/test-strategy.md:85` · **TASK-007.** That branch's note says
 TST-016/017 "now verify" REQ-102/104 and cites TASK-008, but neither the tests nor TASK-008
 exist on that branch. **Fix:** keep that note with the tests (nfr branch), or land both tasks
 together so each branch's docs match its contents.
 
 ### RVW-105 [LOW] — `download.test.ts` mock is unsound and leaks a global
+- **Status:** fixed (feat/low-findings)
 `tests/download.test.ts:10,12-24` · **TASK-007.** `vi.stubGlobal('URL', { ...URL, … })` spreads
 the `URL` constructor (copying no usable members) and is not unstubbed per-file; and the click
 spy records only `download|href`, never asserting the anchor is **attached at click time**, so
@@ -139,6 +151,7 @@ a reverted "click a detached anchor" bug (RVW-048) would still pass. **Fix:** st
 spy.
 
 ### RVW-106 [LOW] — REQ-104 timing test is tautological and measures the wrong thing
+- **Status:** fixed (nfr-verification)
 `tests/selectors.test.ts:135-150` · **TASK-008.** A `<300 ms` bound over a pure 1,000-element
 `Array.join` has >60× margin and cannot detect a regression; and REQ-104's metric is "time to
 generate the CSV **blob**", while the test times only the string. **Fix:** time the real export
@@ -146,11 +159,13 @@ path (`toCsv` + `Blob` + download seam) with a justified budget, or label it a s
 rather than REQ-104 verification.
 
 ### RVW-107 [LOW] — design "Technology Choices" contradicts DEC-009
+- **Status:** fixed (feat/low-findings)
 `docs/sprints/sprint-03/design.md:111-113` · **TASK-007.** "No new dependencies" is unchanged,
 yet the sprint adds `@testing-library/user-event` (DEC-009). **Fix:** reference DEC-009
 (dev-only) in Technology Choices.
 
 ### RVW-108 [LOW] — `EditExpense` comment overstates the fix; `id` unguarded
+- **Status:** fixed (feat/low-findings)
 `src/pages/EditExpense.tsx:29-38` · **TASK-007.** `loadExpenses() → some() → saveExpenses()` is
 not atomic, so a writer between read and write is still clobbered; the comment says "not
 silently overwritten" as if closed. `Expense.id` is optional, so an undefined route `id` could
