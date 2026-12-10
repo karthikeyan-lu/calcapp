@@ -8,7 +8,7 @@ gse:
   updated: "2026-12-10"
   traces:
     derives_from: [TASK-002]
-    implements: [REQ-101, REQ-102, REQ-103, REQ-104]
+    implements: [REQ-103]
 ---
 
 # Coverage baseline — Sprint 1
@@ -39,17 +39,20 @@ All files         |   97.29 |   97.56 |   100 |   98.48 |
 ## Finding fixed while measuring (config)
 
 The coverage `exclude` included `.worktrees/**`. When the project **is** a GSE worktree, that
-glob matches the whole project root, so the report came out empty (0%, no rows) — the coverage
-tool only looked correct, it reported nothing. Fixed in `vite.config.ts`:
+glob matches the whole project root, so the report came out empty (0%, no rows). Fixed in `vite.config.ts`:
 - `.worktrees/**` / `.gse-sandbox/**` are excluded **only outside** a worktree (`process.cwd()` check);
 - an explicit `coverage.include: ['src/**/*.{ts,tsx}']` scopes the report to the source tree.
 
 Root cause: a glob intended for the *main* checkout was active inside the task worktree, where it
-matched every path. Evidence: same suite, same provider — 0% inside `.worktrees/…`, 97.29% in the
-main checkout; forcing a harmless exclude inside the worktree restored the real numbers.
+matched every path. Evidence: in the worktree the report was empty (0%, no rows), while the same
+suite in the **main checkout** produced a normal table (98.63% statements, 7 files — no `main.tsx`,
+because the old config had no `include`); forcing a harmless exclude inside the worktree restored
+the real numbers.
 
 ## Notes
 
 - This baseline is taken on the sprint's integration base (v0.1 code). The two sprint branches
   (category-totals, review-findings) merge into the integration branch before DELIVER; re-run
   `npm run test:coverage` after the merges for the released figures.
+- TASK-002's `code_coverage` records this **pre-sprint** baseline, not a post-merge figure
+  (RVW-037); the released number is re-measured after the merges.
