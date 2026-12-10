@@ -34,3 +34,41 @@ items:
     summary: null
   created: '2026-12-10T11:05:00Z'
   updated: '2026-12-10T11:10:00Z'
+- id: TASK-006
+  title: Implement the deferred v0.2 features (edit, filter, CSV export)
+  description: REQ-002, REQ-003, REQ-004 (+ REQ-102/104) were deferred at DEC-005; implement them in a successor sprint, splitting as needed.
+  artefact_type: code
+  sprint: null
+  priority: should
+  complexity: null
+  traces:
+    implements:
+    - REQ-002
+    - REQ-003
+    - REQ-004
+    derives_from:
+    - DEC-005
+  acceptance_criteria: Edit, filter and CSV export implemented per their REQs with acceptance tests; REQ-102/104 verified.
+  status: open
+  requires_review: true
+  delivered_at: null
+  completed_at: null
+  origin: collect
+  origin_ref: docs/sprints/sprint-01/compound.md
+  git:
+    branch: null
+    branch_status: null
+    worktree: null
+    worktree_status: null
+    last_commit: null
+    uncommitted_changes: 0
+  github_issue: null
+  test_evidence:
+    status: absent
+    campaign_ref: null
+    timestamp: null
+    pass_rate: null
+    code_coverage: null
+    summary: null
+  created: '2026-12-10T13:45:00Z'
+  updated: '2026-12-10T13:45:00Z'

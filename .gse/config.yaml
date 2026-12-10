@@ -153,3 +153,11 @@ coach:
     engagement_pattern: true           # 6. P16 acceptance-streak / pushback_dismissed observation
     process_deviation: true            # 7. Sanctioned activities bypassed (e.g., produce without preview)
     sustainability: true               # 8. Session length / cadence drift from profile
+
+# --- Section 16: Review (added by /gse:integrate after sprint 1) ---
+review:
+  custom_checks:                       # project lessons promoted to review checklist items
+    - "When deferring approved scope, annotate reqs/design AND retarget the affected traces in the same pass"
+    - "One shared predicate per persistence boundary (e.g. isIsoDate for date read+write rules)"
+    - "Storage writes surface success/failure — never swallow an error and pretend success"
+    - "Verify a declared e2e test fails before the feature (it must be RED, not trivially green)"
