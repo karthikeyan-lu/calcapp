@@ -13,17 +13,17 @@ pause_checkpoint: ""                   # filename of the active checkpoint
 # (active | completed | abandoned). Fallback file-existence check for pre-v0.20 projects.
 
 health:
-  score: 6.31                           # Composite score 0-10
+  score: 6.91                           # Composite score 0-10
   dimensions:
     requirements_coverage: 3.75
     test_pass_rate: 10.0
     design_debt: 10.0
-    review_findings: 5.2
+    review_findings: 10.0
     complexity_budget: 0.0
     traceability: 5.0
     git_hygiene: 8.0
     ai_integrity: 8.5
-  last_computed: "2026-12-10T13:37:36Z"
+  last_computed: "2026-12-10T13:39:58Z"
 
 # (Sprint complexity budget lives in plan.yaml.budget, per gse-orchestrator.md Sprint Plan
 # Maintenance. Micro mode — no plan.yaml — has no budget by design.
@@ -45,7 +45,7 @@ fix_attempts_on_current_symptom: 0     # triggers devil-advocate escalation at t
 # Deterministic integrity-counter ledger (P15/P16) — stamped by tools/counters.py on every
 # incr/reset of the three counters above. `counters.py health` compares it against
 # activity_history to flag >= 5 transitions without any counter write (backstop, run at go/resume).
-counters_last_write: "2026-12-10T13:22:50.455327Z"                # ISO 8601 — last integrity-counter write by counters.py
+counters_last_write: "2026-12-10T13:38:19.569719Z"                # ISO 8601 — last integrity-counter write by counters.py
 
 # P6 scope reconciliation — recorded at start of creator activities (produce, task)
 # Used at closure to compute `git diff --name-status <sha>..HEAD` and detect scope drift
@@ -81,6 +81,12 @@ profile_drift_signals: {}              # map of { dimension → { observations: 
 # the ledger bounded in size while preserving historical signal.
 workflow_observations:
   - axis: workflow_health
+    moment: "closure:/gse:fix"
+    observation: "17 HIGH/MEDIUM fixed; tasks done; review_findings_open 0; 16 LOW remain"
+    timestamp: "2026-12-10T13:38:06Z"
+    sprint: 1
+    summarized: false
+  - axis: workflow_health
     moment: "closure:/gse:review"
     observation: "33 findings (2 HIGH/15 MEDIUM/16 LOW); all four produced tasks -> fixing; health 4.78"
     evidence: "docs/sprints/sprint-01/review.md"
@@ -89,8 +95,8 @@ workflow_observations:
     sprint: 1
     summarized: false
 
-last_activity: "/gse:review"       # e.g., /gse:produce
-last_activity_timestamp: "2026-12-10T13:34:00Z"  # ISO 8601 timestamp
+last_activity: "/gse:fix"       # e.g., /gse:produce
+last_activity_timestamp: "2026-12-10T13:38:06Z"
 
 # Per-activity completion history (appended by orchestrator at each transition).
 # Authoritative source for `workflow.completed[*].completed_at` in `.gse/plan.yaml`.

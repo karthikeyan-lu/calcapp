@@ -33,8 +33,8 @@ items:
     code_coverage: null
     summary: null
   created: '2026-12-10T11:05:00Z'
-  updated: '2026-12-10T13:37:36Z'
-  review_findings_fixed: 4
+  updated: '2026-12-10T13:39:58Z'
+  review_findings_fixed: 6
 - id: TASK-001
   title: Fix the open MEDIUM review findings (RVW-3..RVW-6)
   description: Resolve the four MEDIUM findings left open by the v0.1 review in docs/review.md.
@@ -70,8 +70,8 @@ items:
     code_coverage: null
     summary: 49/49 tests pass; lint clean
   created: '2026-12-10T11:05:00Z'
-  updated: '2026-12-10T13:37:36Z'
-  review_findings_fixed: 4
+  updated: '2026-12-10T13:39:58Z'
+  review_findings_fixed: 7
 - id: TASK-002
   title: Measure code coverage and record a test-strategy baseline
   description: Run npm run test:coverage and record statement/line coverage; identify source files absent from the coverage table.
@@ -106,8 +106,8 @@ items:
     code_coverage: 97.29
     summary: coverage baseline 97.29% (pre-sprint base; released figure measured post-merge)
   created: '2026-12-10T11:05:00Z'
-  updated: '2026-12-10T13:37:36Z'
-  review_findings_fixed: 4
+  updated: '2026-12-10T13:39:58Z'
+  review_findings_fixed: 5
 - id: TASK-004
   title: Triage the open LOW review findings (RVW-7..RVW-12)
   description: Decide, per LOW finding, to fix / accept-as-is / defer, and record the decision.
@@ -180,5 +180,5 @@ items:
     code_coverage: null
     summary: 48/48 tests pass; lint clean
   created: '2026-12-10T11:35:00Z'
-  updated: '2026-12-10T13:37:36Z'
-  review_findings_fixed: 5
+  updated: '2026-12-10T13:39:58Z'
+  review_findings_fixed: 15

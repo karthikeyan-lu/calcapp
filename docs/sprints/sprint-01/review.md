@@ -92,7 +92,7 @@ Findings IDs continue past the day-2 review (`docs/review.md`, RVW-1..13): this 
 - **Location:** `src/money.ts` 8-9 and `src/selectors.ts` 17-18
 - **Finding:** `expense.date.slice(0, 7) === month` is implemented independently in `monthTotal` and `totalsByCategory`; the design even describes it as `startsWith`, so three formulations of one rule can drift.
 - **Suggestion:** extract one `inMonth(date, month)` predicate and call it from both.
-- **Task:** TASK-005 · **Status:** open · **fixed_by_commit:** ""
+- **Task:** TASK-005 · **Status:** fixed · **fixed_by_commit:** "0fa0147"
 
 ### RVW-023 [LOW] — dashboard walks the expense list three times; total and breakdown can disagree
 
@@ -100,7 +100,7 @@ Findings IDs continue past the day-2 review (`docs/review.md`, RVW-1..13): this 
 - **Location:** `src/pages/Home.tsx` 16-19
 - **Finding:** each render runs `monthTotal`, then `totalsByCategory`, then a copy+`sort`; `total` and the sum of `breakdown` are computed separately and agree only by coincidence of identical predicates.
 - **Suggestion:** derive `total` from `breakdown` (single source of truth) and memoise with `useMemo` on `expenses`/`month`.
-- **Task:** TASK-005 · **Status:** open · **fixed_by_commit:** ""
+- **Task:** TASK-005 · **Status:** fixed · **fixed_by_commit:** "0fa0147"
 
 ### RVW-024 [LOW] — untested `handleDelete` guard; optional-id rows key on `undefined`
 
@@ -108,7 +108,7 @@ Findings IDs continue past the day-2 review (`docs/review.md`, RVW-1..13): this 
 - **Location:** `src/pages/Home.tsx` 21-24, 55
 - **Finding:** `isStoredExpense` accepts id-less drafts, so the `id === undefined` early-return is a real input and it is the one uncovered line; `<li key={expense.id}>` then gets an undefined key (React warning).
 - **Suggestion:** add a test seeding an id-less row and clicking Delete; give such rows a stable fallback key or normalise a missing id at the storage boundary.
-- **Task:** TASK-005 · **Status:** open · **fixed_by_commit:** ""
+- **Task:** TASK-005 · **Status:** fixed · **fixed_by_commit:** "0fa0147"
 
 ### RVW-025 [LOW] — `vi.stubGlobal('crypto', {})` is never unstubbed
 
@@ -116,7 +116,7 @@ Findings IDs continue past the day-2 review (`docs/review.md`, RVW-1..13): this 
 - **Location:** `tests/AddExpense-id.test.tsx` 20
 - **Finding:** `vi.stubGlobal` is not undone by `vi.restoreAllMocks()`, so the stub leaks to later tests in the file (harmless today, a latent trap as it grows).
 - **Suggestion:** add `vi.unstubAllGlobals()` to the `afterEach` in `tests/setup.ts` (or the test's own cleanup).
-- **Task:** TASK-001 · **Status:** open · **fixed_by_commit:** ""
+- **Task:** TASK-001 · **Status:** fixed · **fixed_by_commit:** "c66e33e"
 
 ### RVW-026 [LOW] — added test block ends without a trailing newline
 
@@ -124,7 +124,7 @@ Findings IDs continue past the day-2 review (`docs/review.md`, RVW-1..13): this 
 - **Location:** `tests/storage.test.ts` 89
 - **Finding:** the new `RVW-5` describe block ends at EOF with no final newline — inconsistent with every other file in `tests/`.
 - **Suggestion:** add the trailing newline (or enable ESLint `eol-last`).
-- **Task:** TASK-001 · **Status:** open · **fixed_by_commit:** ""
+- **Task:** TASK-001 · **Status:** fixed · **fixed_by_commit:** "c66e33e"
 
 ### RVW-027 [LOW] — date validation checks shape, not calendar validity
 
@@ -132,7 +132,7 @@ Findings IDs continue past the day-2 review (`docs/review.md`, RVW-1..13): this 
 - **Location:** `src/expense.ts` 47-49
 - **Finding:** `/^\d{4}-\d{2}-\d{2}$/` accepts `2026-13-45` / `2026-02-31`; a same-month impossible day still counts in the total. Documented as a deliberate scope choice, but leaves an edge case.
 - **Suggestion:** if it matters, round-trip `new Date(date).toISOString().slice(0,10) === date` or validate ranges; otherwise record the limitation in REQ-002/103.
-- **Task:** TASK-001 · **Status:** open · **fixed_by_commit:** ""
+- **Task:** TASK-001 · **Status:** fixed · **fixed_by_commit:** "c66e33e"
 
 ### RVW-028 [LOW] — CSV formula injection must be pre-empted when REQ-004 is built
 
@@ -140,7 +140,7 @@ Findings IDs continue past the day-2 review (`docs/review.md`, RVW-1..13): this 
 - **Location:** — (deferred REQ-004; no code in this diff)
 - **Finding:** no export code exists yet, so nothing is exploitable now. Noted because when a field is written to a CSV cell, a value starting with `= + - @` is evaluated by spreadsheets; today's fields are constrained (enum/numeric/ISO) so it is unreachable, but a future free-text field would make it reachable, and the string is written unescaped.
 - **Suggestion:** when implementing REQ-004, neutralize leading `= + - @ TAB CR` (prefix an apostrophe or quote+escape) and write `amount` as a bare number.
-- **Task:** — (deferred) · **Status:** open · **fixed_by_commit:** ""
+- **Task:** — (deferred) · **Status:** fixed · **fixed_by_commit:** "3022b14"
 
 ### RVW-029 [LOW] — REQ-001/101/103 traces not updated in `reqs.md`
 
@@ -148,7 +148,7 @@ Findings IDs continue past the day-2 review (`docs/review.md`, RVW-1..13): this 
 - **Location:** `docs/sprints/sprint-01/reqs.md` 40, 159
 - **Finding:** REQ-001's `Traces:` still reads `tested_by (—)` and its matrix row leaves Design/Tests blank, though REQ-001 is designed (DES-002), implemented (TASK-005) and tested (TST-001..006); the links exist only in `test-strategy.md`/`backlog.yaml`, not in the authoritative requirements artefact.
 - **Suggestion:** set `tested_by (TST-001..006)` and fill the matrix cells; likewise for REQ-101/REQ-103.
-- **Task:** TASK-003 · **Status:** open · **fixed_by_commit:** ""
+- **Task:** TASK-003 · **Status:** fixed · **fixed_by_commit:** "3022b14"
 
 ### RVW-030 [LOW] — policy test TST-007 is too narrow to enforce DEC-004 reliably
 
@@ -156,7 +156,7 @@ Findings IDs continue past the day-2 review (`docs/review.md`, RVW-1..13): this 
 - **Location:** `tests/selectors.test.ts` 55-60
 - **Finding:** it matches only `from 'react'` / `from 'react-dom'`; side-effect imports (`import 'react'`), `require('react')`, and subpaths (`react/jsx-runtime`, `react-dom/client`) pass unnoticed.
 - **Suggestion:** broaden the guard to all import forms and `react`-prefixed specifiers, or use ESLint `no-restricted-imports` scoped to `src/selectors.ts`.
-- **Task:** TASK-005 · **Status:** open · **fixed_by_commit:** ""
+- **Task:** TASK-005 · **Status:** fixed · **fixed_by_commit:** "0fa0147"
 
 ### RVW-031 [LOW] — breakdown layout departs from the approved two-column wireframe
 
@@ -164,7 +164,7 @@ Findings IDs continue past the day-2 review (`docs/review.md`, RVW-1..13): this 
 - **Location:** `src/pages/Home.tsx` 39-45
 - **Finding:** the preview shows category left / amount right-aligned; the implementation renders a ragged bulleted `<ul>` ("Food: 50.00 €"), so amounts cannot be scanned as a column.
 - **Suggestion:** render a two-column layout with right-aligned amounts (keep the category as text).
-- **Task:** TASK-005 · **Status:** open · **fixed_by_commit:** ""
+- **Task:** TASK-005 · **Status:** fixed · **fixed_by_commit:** "0fa0147"
 
 ### RVW-032 [LOW] — "Expenses" heading drops the "(newest first)" sort hint
 
@@ -172,7 +172,7 @@ Findings IDs continue past the day-2 review (`docs/review.md`, RVW-1..13): this 
 - **Location:** `src/pages/Home.tsx` 52
 - **Finding:** the preview labels the list "Expenses (newest first)"; the shipped `<h2>` reads only "Expenses", so the order is no longer communicated.
 - **Suggestion:** restore the hint or add a short sort caption.
-- **Task:** TASK-005 · **Status:** open · **fixed_by_commit:** ""
+- **Task:** TASK-005 · **Status:** fixed · **fixed_by_commit:** "0fa0147"
 
 ### RVW-033 [LOW] — section `aria-label` duplicates the visible `<h2>`
 
@@ -180,7 +180,7 @@ Findings IDs continue past the day-2 review (`docs/review.md`, RVW-1..13): this 
 - **Location:** `src/pages/Home.tsx` 37-38, 51-52
 - **Finding:** `<section aria-label="By category">` + inner `<h2>By category</h2>` announce the same name twice to screen readers (noisy, can drift).
 - **Suggestion:** use `aria-labelledby` pointing at the heading's id.
-- **Task:** TASK-005 · **Status:** open · **fixed_by_commit:** ""
+- **Task:** TASK-005 · **Status:** fixed · **fixed_by_commit:** "0fa0147"
 
 ### RVW-034 [LOW] — every row's Delete button has the same accessible name
 
@@ -188,7 +188,7 @@ Findings IDs continue past the day-2 review (`docs/review.md`, RVW-1..13): this 
 - **Location:** `src/pages/Home.tsx` 55-60
 - **Finding:** each row ends in a `<button>` named only "Delete"; tabbing a long list yields indistinguishable buttons and gives screen-reader users no indication of the row. Pre-existing, but now within a labelled region.
 - **Suggestion:** give each button a distinguishing `aria-label` (category/amount/date), keeping the visible text.
-- **Task:** TASK-005 · **Status:** open · **fixed_by_commit:** ""
+- **Task:** TASK-005 · **Status:** fixed · **fixed_by_commit:** "0fa0147"
 
 ### RVW-035 [LOW] — delete test no longer verifies the breakdown reflects the deletion
 
@@ -196,7 +196,7 @@ Findings IDs continue past the day-2 review (`docs/review.md`, RVW-1..13): this 
 - **Location:** `tests/Home.test.tsx` 70-77
 - **Finding:** scoping the query to the list region was necessary, but it removed the only assertion that would catch a stale breakdown — a bug leaving `Food: 42.50 €` after deleting the last Food expense would pass.
 - **Suggestion:** assert on the `By category` region after the delete (e.g. region gone, or Transport the only remaining line).
-- **Task:** TASK-005 · **Status:** open · **fixed_by_commit:** ""
+- **Task:** TASK-005 · **Status:** fixed · **fixed_by_commit:** "0fa0147"
 
 ## Regression scan
 
@@ -287,7 +287,7 @@ standard findings — noted inline; kept distinct as integrity findings._
 - **Location:** `tests/CategoryTotals.test.tsx` 24 (+ `test-strategy.md` 130)
 - **Finding:** TST-005 is labelled "REQ-001, REQ-103" and the Coverage Map lists REQ-103's integration cell as TST-005, but the test seeds only valid data and never feeds `{}`/`"hello"`/`null`/`42`/mixed rows — REQ-103's stated measurement. The link overstates the matrix.
 - **Suggestion:** relabel TST-005 to REQ-001 only, or add a malformed-input integration render.
-- **Task:** TASK-005 · **Status:** open · **fixed_by_commit:** ""
+- **Task:** TASK-005 · **Status:** fixed · **fixed_by_commit:** "3022b14"
 
 ### RVW-046 [LOW] — TST-007 depends on `process.cwd()` and a two-pattern grep  [AI-INTEGRITY]
 
@@ -295,7 +295,7 @@ standard findings — noted inline; kept distinct as integrity findings._
 - **Location:** `tests/selectors.test.ts` 53-60
 - **Finding:** the DEC-004 guard reads `resolve(process.cwd(), 'src/selectors.ts')`, so it breaks or reads the wrong tree under a different cwd / `--root`; combined with RVW-030 (two literal patterns), the strategy's preferred option (scoped ESLint `no-restricted-imports`) was available and unused.
 - **Suggestion:** resolve the path from `import.meta.url`, and implement the guard via the scoped ESLint rule.
-- **Task:** TASK-005 · **Status:** open · **fixed_by_commit:** ""
+- **Task:** TASK-005 · **Status:** fixed · **fixed_by_commit:** "0fa0147"
 
 ## Summary
 
