@@ -11,7 +11,7 @@ items:
     derives_from:
     - GAP-04
   acceptance_criteria: Every LOW finding has an explicit decision (fixed or accepted-as-is) recorded in the review artefact.
-  status: review
+  status: fixing
   requires_review: false
   delivered_at: null
   completed_at: null
@@ -33,7 +33,7 @@ items:
     code_coverage: null
     summary: 66/66 tests pass; lint clean
   created: '2026-12-10T11:05:00Z'
-  updated: '2026-12-10T13:51:06Z'
+  updated: '2026-12-10T14:01:03Z'
 - id: TASK-006
   title: Implement the deferred v0.2 features (edit, filter, CSV export)
   description: REQ-002, REQ-003, REQ-004 (+ REQ-102/104) were deferred at DEC-005; implement them in a successor sprint, splitting as needed.
@@ -49,7 +49,7 @@ items:
     derives_from:
     - DEC-005
   acceptance_criteria: Edit, filter and CSV export implemented per their REQs with acceptance tests; REQ-102/104 verified.
-  status: review
+  status: fixing
   requires_review: true
   delivered_at: null
   completed_at: null
@@ -71,4 +71,4 @@ items:
     code_coverage: null
     summary: 78/78 tests pass; lint clean
   created: '2026-12-10T13:45:00Z'
-  updated: '2026-12-10T13:51:06Z'
+  updated: '2026-12-10T14:01:03Z'

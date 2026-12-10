@@ -15,8 +15,8 @@ tasks:
   branch: gse/sprint-02/feat/triage-low-findings
 budget:
   total: 10
-  consumed: 0
-  remaining: 10
+  consumed: 6                             # TASK-006 (5) + TASK-004 (1)
+  remaining: 4
 workflow:
   expected:
   - collect
