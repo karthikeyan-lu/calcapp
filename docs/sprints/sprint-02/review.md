@@ -27,7 +27,7 @@ Findings IDs continue from sprint 1 (RVW-046): start at RVW-047.
 - **Location:** `src/pages/EditExpense.tsx` 28-29
 - **Finding:** `handleSave` discards `saveExpenses`'s boolean and unconditionally `navigate('/')`. On a failed write (quota / private mode / blocked cookies) the edit is silently lost while the UI reports success — contradicting the add-path control (RVW-014/036).
 - **Suggestion:** mirror `AddExpense` — on `false`, set an error, render `role="alert"`, do not navigate.
-- **Task:** TASK-006 · **Status:** open
+- **Task:** TASK-006 · **Status:** fixed
 
 ### RVW-050 [HIGH] — default "current month" filter hides older expenses; empty state reads as data loss
 
@@ -35,7 +35,7 @@ Findings IDs continue from sprint 1 (RVW-046): start at RVW-047.
 - **Location:** `src/pages/Home.tsx` 33, 125-126
 - **Finding:** `monthFilter` defaults to the current month and `filtered.length === 0` renders *"No expenses yet"*. A user whose data is all older opens the dashboard to "0.00 € / No expenses yet" — which reads as data loss; nothing signals an active filter, and the preview's "This month — …" cue was dropped.
 - **Suggestion:** filter-aware empty state ("No expenses match this filter" + a "Show all months" action), and reinstate an explicit period label.
-- **Task:** TASK-006 · **Status:** open
+- **Task:** TASK-006 · **Status:** fixed
 
 ### RVW-054 [HIGH] — `filterExpenses` drops `Expense.id`; `npm run build` fails
 
@@ -43,7 +43,7 @@ Findings IDs continue from sprint 1 (RVW-046): start at RVW-047.
 - **Location:** `src/selectors.ts` 33-42 → `src/pages/Home.tsx` 132, 134, 138
 - **Finding:** `filterExpenses(expenses: readonly ExpenseDraft[], …): ExpenseDraft[]` returns the base draft type, so `filtered`/`newestFirst` lose `id`; Home's key / Edit / Delete read `expense.id` → `TS2339` (×4) and the build is red. TASK-006's campaign ran `test:run` + `lint` only, never `build`.
 - **Suggestion:** preserve the element type — `filterExpenses<T extends ExpenseDraft>(expenses: readonly T[], filter): T[]` (likewise `totalsByCategory`/`toCsv`); add `npm run build` to the PRODUCE gate and campaign evidence.
-- **Task:** TASK-006 · **Status:** open
+- **Task:** TASK-006 · **Status:** fixed
 
 ## MEDIUM findings
 
@@ -158,7 +158,7 @@ findings — noted inline._
 - **Location:** `produce-TASK-006.md` 24-26 · `campaign-2026-12-10-TASK-006.md` 15-34 · `.gse/backlog.yaml`
 - **Finding:** PRODUCE, TCP-003 and backlog `test_evidence` present TASK-006 as green ("78/78 · 100% · `pass`"), but only `test:run` + `lint` ran. Vitest transpiles (no type-check) and ESLint doesn't type-check, so green tests+lint coexist with a **non-compiling** app. `build` is red (RVW-054) and has been since sprint-1; the CI contract (lint→test:coverage→build) is unmet.
 - **Suggestion:** add `npm run build`/`tsc -b` to the PRODUCE+campaign gate; downgrade passes a required build contradicts.
-- **Task:** TASK-006 · **Status:** open
+- **Task:** TASK-006 · **Status:** fixed
 
 ### RVW-081 [HIGH] — TASK-006 AC "REQ-102/104 verified" claimed met; neither has a test, and REQ-102 names an uninstalled library  [AI-INTEGRITY]
 
@@ -166,7 +166,7 @@ findings — noted inline._
 - **Location:** `.gse/backlog.yaml` · `reqs.md` · `test-strategy.md`
 - **Finding:** `acceptance_criteria` requires REQ-102/104 verified + `test_evidence: pass`, yet both carry `tested_by (—)`; no test uses keyboard events; REQ-102's declared Measurement references `@testing-library/user-event`, **not installed** (absent from `package.json`+lockfile); REQ-104's 1,000-row timing doesn't exist.
 - **Suggestion:** add the tests (installing `user-event`, or rewrite REQ-102's Measurement to the tools present) or amend the AC/reqs to record REQ-102/104 as deferred and set `test_evidence` accordingly.
-- **Task:** TASK-006 · **Status:** open
+- **Task:** TASK-006 · **Status:** fixed
 
 ### RVW-082 [HIGH] — campaign ✅ statuses overstate what the tests assert  [AI-INTEGRITY]
 
@@ -174,7 +174,7 @@ findings — noted inline._
 - **Location:** `campaign-2026-12-10-TASK-006.md` · tests
 - **Finding:** TST-008..015 all ✅, but several don't verify their declared "Then": TST-008 only asserts `loadExpenses`; TST-009 only `role=alert` (not `aria-invalid`); TST-013 passes one expense, not two; TST-014 tests only `=` of `= + - @`. The blanket pass rate is presented as REQ verification.
 - **Suggestion:** strengthen each test to its declared clause, or correct the campaign to the reduced coverage before it is used as delivery evidence.
-- **Task:** TASK-006 · **Status:** open
+- **Task:** TASK-006 · **Status:** fixed
 
 ### RVW-083 [MEDIUM] — default current-month filter is a v0.1 behaviour change with no DEC/P8/excluded alternative  [AI-INTEGRITY]
 Devil-advocate (overlaps RVW-050, RVW-077) · `Home.tsx` 31-45, 123-126. Make the empty state filter-aware, reinstate the period label, and record a DEC (or amend REQ-003). **TASK-006**

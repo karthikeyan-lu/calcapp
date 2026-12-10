@@ -7,23 +7,23 @@ current_sprint: 2                      # sprint 2 (opened by /gse:plan --strateg
 current_phase: LC02                    # LC00 | LC01 | LC02 | LC03
 
 # Session pause state (set by /gse:pause, cleared by /gse:resume)
-session_paused: true                   # true between /gse:pause and /gse:resume
-pause_checkpoint: "checkpoint-2026-12-10-1401.yaml"
+session_paused: false                  # true between /gse:pause and /gse:resume
+pause_checkpoint: ""
 # plan_status removed in v0.20.1 — use .gse/plan.yaml `status` field instead
 # (active | completed | abandoned). Fallback file-existence check for pre-v0.20 projects.
 
 health:
-  score: 5.0                            # Composite score 0-10
+  score: 7.75                           # Composite score 0-10
   dimensions:
     requirements_coverage: 7.5
     test_pass_rate: 10.0
-    design_debt: 0.0
-    review_findings: 0.0
+    design_debt: 10.0
+    review_findings: 7.0
     complexity_budget: 4.0
-    traceability: 6.0
+    traceability: 7.0
     git_hygiene: 8.0
-    ai_integrity: 4.5
-  last_computed: "2026-12-10T14:01:03Z"
+    ai_integrity: 8.5
+  last_computed: "2026-12-10T14:05:04Z"
 
 # (Sprint complexity budget lives in plan.yaml.budget, per gse-orchestrator.md Sprint Plan
 # Maintenance. Micro mode — no plan.yaml — has no budget by design.
@@ -112,7 +112,7 @@ task_status_snapshot:
   TASK-006: planned
 
 # Review findings counter (used by hooks)
-review_findings_open: 24
+review_findings_open: 0
 
 # /gse:audit history — appended by /gse:audit Step 6 after each audit execution.
 # Used for trend analysis (spec §14 Methodology Audit) and /gse:audit --auto cooldown checks.
