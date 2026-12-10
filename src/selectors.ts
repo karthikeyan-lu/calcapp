@@ -13,9 +13,10 @@ export type ExpenseFilter = {
 
 // Totals per category, optionally restricted to one calendar month ("YYYY-MM").
 // Only categories with a non-zero total are returned, in first-seen order.
+// Generic over the element type so callers keep `Expense.id` (RVW-054/084).
 // Pure: no React, no storage, no side effects (DEC-004 — framework-free module).
-export function totalsByCategory(
-  expenses: readonly ExpenseDraft[],
+export function totalsByCategory<T extends ExpenseDraft>(
+  expenses: readonly T[],
   month?: string,
 ): CategoryTotal[] {
   const totals = new Map<Category, number>()
@@ -29,11 +30,12 @@ export function totalsByCategory(
 }
 
 // REQ-003: restrict a list of expenses by month and/or category. An unset field
-// means "no restriction"; input order is preserved (DES-006).
-export function filterExpenses(
-  expenses: readonly ExpenseDraft[],
+// means "no restriction"; input order is preserved. Generic so the element type
+// (e.g. `Expense` carrying `id`) survives (RVW-054/084).
+export function filterExpenses<T extends ExpenseDraft>(
+  expenses: readonly T[],
   filter: ExpenseFilter,
-): ExpenseDraft[] {
+): T[] {
   return expenses.filter(
     (expense) =>
       (filter.month === undefined || inMonth(expense.date, filter.month)) &&

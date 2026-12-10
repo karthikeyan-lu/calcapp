@@ -46,8 +46,22 @@ describe('dashboard filter + export', () => {
     expect(screen.getByText('Total: 7.50 €')).toBeInTheDocument()
   })
 
-  // TST-015 — REQ-004
-  it('exports only the filtered rows as CSV', async () => {
+  // REQ-003 AC3 (RVW-050/083): a filter that matches nothing is not "no expenses yet".
+  it('shows a filter-specific empty state with a way back', () => {
+    saveExpenses([{ id: 'd', amount: 50, category: 'Food', date: '2026-12-01' }])
+
+    renderDashboard()
+    fireEvent.change(screen.getByLabelText('Category'), { target: { value: 'Transport' } })
+
+    expect(screen.getByText(/no expenses match this filter/i)).toBeInTheDocument()
+    expect(screen.queryByText('No expenses yet')).not.toBeInTheDocument()
+
+    fireEvent.click(screen.getByRole('button', { name: /show all months/i }))
+    expect(within(expenseList()).getAllByRole('listitem')).toHaveLength(1)
+  })
+
+  // TST-015 — REQ-004 / RVW-073
+  it('exports only the filtered rows as CSV (header + rows)', async () => {
     const stored: StoredExpense[] = [
       { id: 'd', amount: 50, category: 'Food', date: '2026-12-01' },
       { id: 'n', amount: 7.5, category: 'Transport', date: '2026-11-15' },
@@ -64,17 +78,18 @@ describe('dashboard filter + export', () => {
       return 'blob:x'
     })
     const revokeUrl = vi.fn()
-    // @ts-expect-error jsdom lacks createObjectURL
-    URL.createObjectURL = createUrl
-    // @ts-expect-error jsdom lacks revokeObjectURL
-    URL.revokeObjectURL = revokeUrl
+    // RVW-086: jsdom lacks the methods at runtime but TS declares them, so no @ts-expect-error.
+    vi.stubGlobal('URL', { ...URL, createObjectURL: createUrl, revokeObjectURL: revokeUrl })
 
     renderDashboard()
-    fireEvent.click(screen.getByRole('button', { name: 'Export CSV' }))
+    fireEvent.click(screen.getByRole('button', { name: /export csv/i }))
 
     expect(createUrl).toHaveBeenCalledTimes(1)
-    await vi.waitFor(() => expect(captured).toContain('50,Food,2026-12-01'))
+    await vi.waitFor(() => expect(captured).toContain('amount,category,date\n50,Food,2026-12-01'))
     // the November row is filtered out of the export
     expect(captured).not.toContain('2026-11-15')
+    // the object URL is revoked (RVW-048/086 — on the next task, so advance timers)
+    vi.runAllTimers()
+    expect(revokeUrl).toHaveBeenCalledTimes(1)
   })
 })

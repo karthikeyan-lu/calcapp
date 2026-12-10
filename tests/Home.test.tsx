@@ -70,8 +70,8 @@ describe('dashboard', () => {
 
     fireEvent.click(within(within(expenseList()).getByText(/Food/)).getByRole('button', { name: /^delete /i }))
 
-    // the only current-month expense is gone: empty view, empty breakdown
-    expect(screen.getByText('No expenses yet')).toBeInTheDocument()
+    // the only current-month expense is gone: a filter-specific empty view (RVW-050)
+    expect(screen.getByText(/no expenses match this filter/i)).toBeInTheDocument()
     expect(screen.getByText('Total: 0.00 €')).toBeInTheDocument()
     expect(screen.queryByRole('region', { name: /by category/i })).not.toBeInTheDocument()
     expect(loadExpenses()).toEqual([stored[0]])

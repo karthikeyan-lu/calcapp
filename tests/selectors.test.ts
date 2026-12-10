@@ -86,26 +86,48 @@ describe('selectors.filterExpenses', () => {
 
     expect(filterExpenses(expenses, {})).toEqual(expenses)
   })
+
+  // RVW-074: combined month + category.
+  it('combines month and category', () => {
+    const expenses = [
+      expense(1, 'Food', '2026-12-01'),
+      expense(2, 'Food', '2026-11-15'),
+      expense(3, 'Transport', '2026-12-02'),
+    ]
+
+    expect(filterExpenses(expenses, { month: '2026-12', category: 'Food' })).toHaveLength(1)
+  })
 })
 
 describe('selectors.toCsv', () => {
-  // TST-013 — REQ-004
-  it('emits a header and one row per expense with ISO dates', () => {
-    const csv = toCsv([expense(42.5, 'Food', '2026-12-01')])
-    const lines = csv.trim().split('\n')
+  // TST-013 — REQ-004 / RVW-067
+  it('emits a header and one row per expense with ISO dates (LF-terminated)', () => {
+    const csv = toCsv([expense(42.5, 'Food', '2026-12-01'), expense(7.5, 'Transport', '2026-11-15')])
+    const lines = csv.split('\n')
 
     expect(lines[0]).toBe('amount,category,date')
     expect(lines[1]).toBe('42.5,Food,2026-12-01')
+    expect(lines[2]).toBe('7.5,Transport,2026-11-15')
+    expect(csv).not.toContain('\r') // RVW-055/091: LF, per the design contract
   })
 
   it('emits only the header when there are no expenses', () => {
     expect(toCsv([]).trim()).toBe('amount,category,date')
   })
 
-  // TST-014 — REQ-004 / RVW-028
-  it('neutralises a cell that a spreadsheet would read as a formula', () => {
-    const dangerous = { amount: 1, category: 'Food', date: '=1+1' } as unknown as ExpenseDraft
+  // RVW-062: the quote/escape branch.
+  it('quotes and escapes a value containing a comma or a quote', () => {
+    const comma = { amount: 1, category: 'Food', date: 'a,b' } as unknown as ExpenseDraft
+    const quote = { amount: 1, category: 'Food', date: 'he said "hi"' } as unknown as ExpenseDraft
 
-    expect(toCsv([dangerous])).toContain("'=1+1")
+    expect(toCsv([comma])).toContain('"a,b"')
+    expect(toCsv([quote])).toContain('"he said ""hi"""')
+  })
+
+  // TST-014 — REQ-004 / RVW-028 / RVW-063: all four prefixes.
+  it.each(['=1+1', '+1+1', '-1+1', '@SUM(A1)'])('neutralises the formula prefix %j', (date) => {
+    const dangerous = { amount: 1, category: 'Food', date } as unknown as ExpenseDraft
+
+    expect(toCsv([dangerous])).toContain(`'${date}`)
   })
 })

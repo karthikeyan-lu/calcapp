@@ -34,8 +34,13 @@ export default function Home() {
   const [categoryFilter, setCategoryFilter] = useState<string>(ALL)
 
   const months = useMemo(
-    () => [...new Set([currentMonth(), ...expenses.map((expense) => expense.date.slice(0, 7))])].sort(),
-    [expenses],
+    // include the active filter month so a selected month never vanishes from the
+    // options after a delete (RVW-052)
+    () =>
+      [...new Set([currentMonth(), monthFilter === ALL ? '' : monthFilter, ...expenses.map((e) => e.date.slice(0, 7))])]
+        .filter((month) => month !== '')
+        .sort(),
+    [expenses, monthFilter],
   )
 
   // One filtered view feeds the list, the breakdown, the total and the export.
@@ -70,14 +75,25 @@ export default function Home() {
     const link = document.createElement('a')
     link.href = url
     link.download = 'expenses.csv'
+    // RVW-048/086: attach before clicking, and revoke on the next task — some
+    // browsers start the download asynchronously and a synchronous revoke aborts it.
+    document.body.append(link)
     link.click()
-    URL.revokeObjectURL(url)
+    link.remove()
+    setTimeout(() => URL.revokeObjectURL(url), 0)
   }
 
   return (
     <main className="app">
       <h1>CalcApp</h1>
-      <h2>{monthFilter === ALL ? 'All months' : monthLabel(monthFilter)}</h2>
+      <h2>
+        {monthFilter === ALL
+          ? 'All months'
+          : monthFilter === currentMonth()
+            ? `This month — ${monthLabel(monthFilter)}`
+            : monthLabel(monthFilter)}
+        {categoryFilter !== ALL ? ` — ${categoryFilter}` : ''}
+      </h2>
       <p>Total: {formatAmount(total)}</p>
 
       <div className="filters">
@@ -106,6 +122,7 @@ export default function Home() {
         <button type="button" onClick={handleExport}>
           Export CSV
         </button>
+        <span className="export-note">— exports the {filtered.length} filtered row(s)</span>
       </div>
 
       {breakdown.length > 0 ? (
@@ -123,7 +140,22 @@ export default function Home() {
       ) : null}
 
       {filtered.length === 0 ? (
-        <p>No expenses yet</p>
+        expenses.length === 0 ? (
+          <p>No expenses yet</p>
+        ) : (
+          <p>
+            No expenses match this filter.{' '}
+            <button
+              type="button"
+              onClick={() => {
+                setMonthFilter(ALL)
+                setCategoryFilter(ALL)
+              }}
+            >
+              Show all months
+            </button>
+          </p>
+        )
       ) : (
         <section aria-labelledby="expenses-heading">
           <h2 id="expenses-heading">Expenses (newest first)</h2>
@@ -131,7 +163,14 @@ export default function Home() {
             {newestFirst.map((expense, index) => (
               <li key={expense.id ?? `${expense.date}-${index}`}>
                 {formatAmount(expense.amount)} — {expense.category} — {expense.date}{' '}
-                {expense.id !== undefined ? <Link to={`/edit/${expense.id}`}>Edit</Link> : null}{' '}
+                {expense.id !== undefined ? (
+                  <Link
+                    to={`/edit/${expense.id}`}
+                    aria-label={`Edit ${expense.category} expense of ${formatAmount(expense.amount)} on ${expense.date}`}
+                  >
+                    Edit
+                  </Link>
+                ) : null}{' '}
                 <button
                   type="button"
                   aria-label={`Delete ${expense.category} expense of ${formatAmount(expense.amount)} on ${expense.date}`}
