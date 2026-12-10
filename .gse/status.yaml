@@ -53,16 +53,28 @@ workflow_observations:
   timestamp: '2026-12-10T14:24:10Z'
   sprint: 3
   summarized: false
-last_activity: "/gse:review"        # e.g., /gse:produce
-last_activity_timestamp: "2026-12-10T14:27:16Z"
+- axis: quality_trends
+  moment: closure:/gse:review
+  observation: 'sprint-3 review: 15 findings (1 HIGH, 4 MEDIUM, 10 LOW) across a small diff; 1 code regression (RVW-094) + 2 test-integrity (RVW-096/097)'
+  evidence: docs/sprints/sprint-03/review.md
+  severity: medium
+  timestamp: '2026-12-10T14:28:21Z'
+  sprint: 3
+  summarized: false
+last_activity: /gse:review
+last_activity_timestamp: '2026-12-10T14:28:21Z'
 activity_history:
 - activity: produce
   completed_at: '2026-12-10T14:24:10Z'
   sprint: 3
   notes: TASK-007 + TASK-008 produced; both green
+- activity: review
+  completed_at: '2026-12-10T14:28:21Z'
+  sprint: 3
+  notes: 15 findings (1 HIGH/4 MEDIUM/10 LOW); tasks -> fixing
 sessions_without_progress: 0
 task_status_snapshot:
   TASK-004: planned
   TASK-006: planned
-review_findings_open: 0
+review_findings_open: 15
 audit_history: []

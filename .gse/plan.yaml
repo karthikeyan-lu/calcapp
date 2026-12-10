@@ -48,7 +48,10 @@ workflow:
   - activity: produce
     completed_at: '2026-12-10T14:24:10Z'
     notes: TASK-007 (LOW fixes) + TASK-008 (REQ-102/104) — build+tests+lint green
-  active: review
+  - activity: review
+    completed_at: '2026-12-10T14:28:21Z'
+    notes: 15 findings (1 HIGH, 4 MEDIUM, 10 LOW) -> fix inserted
+  active: fix
   pending:
   - deliver
   skipped:
@@ -57,9 +60,12 @@ workflow:
   - activity: preview
     reason: no new UI
 coherence:
-  last_evaluated: '2026-12-10T14:24:10Z'
-  scope_changes: []
+  last_evaluated: '2026-12-10T14:28:21Z'
+  scope_changes:
+  - at: '2026-12-10T14:28:21Z'
+    trigger: review
+    description: 15 findings (1 HIGH/4 MEDIUM/10 LOW) -> fix inserted
   alerts: []
 risks: []
 created: '2026-12-10T14:17:51Z'
-updated: '2026-12-10T14:24:10Z'
+updated: '2026-12-10T14:28:21Z'
