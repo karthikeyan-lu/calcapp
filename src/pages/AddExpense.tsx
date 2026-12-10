@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import { useNavigate } from 'react-router'
 import ExpenseForm from '../ExpenseForm'
 import { loadExpenses, saveExpenses } from '../storage'
@@ -13,18 +14,25 @@ function newExpenseId(): string {
 
 export default function AddExpense() {
   const navigate = useNavigate()
+  const [error, setError] = useState('')
 
   // The id is created here, in the submit handler, not during render: StrictMode
   // renders twice in development, and only the handler runs once per submit.
   function handleAdd(draft: ExpenseDraft) {
     const expense = { ...draft, id: newExpenseId() }
-    saveExpenses([...loadExpenses(), expense])
+    // RVW-014/036: a failed write used to look like success and the expense vanished.
+    // Tell the user and keep the form instead of navigating away from lost data.
+    if (!saveExpenses([...loadExpenses(), expense])) {
+      setError('Could not save the expense — this browser cannot store data right now.')
+      return
+    }
     navigate('/')
   }
 
   return (
     <main className="app">
       <h1>Add Expense</h1>
+      {error !== '' ? <p role="alert">{error}</p> : null}
       <ExpenseForm onAdd={handleAdd} />
     </main>
   )

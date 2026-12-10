@@ -26,6 +26,13 @@ export function isCategory(value: unknown): value is Category {
   return typeof value === 'string' && (CATEGORIES as readonly string[]).includes(value)
 }
 
+// One ISO-date predicate, shared with src/storage.ts so the read and write
+// boundaries apply the same rule (RVW-015): a value that would be accepted by the
+// form must also be accepted on load, and vice versa.
+export function isIsoDate(value: unknown): value is string {
+  return typeof value === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(value)
+}
+
 export function validateExpense(input: ExpenseInput): ValidationResult {
   const amount = typeof input.amount === 'string' ? Number(input.amount) : input.amount
 
@@ -37,14 +44,14 @@ export function validateExpense(input: ExpenseInput): ValidationResult {
     return { ok: false, field: 'category', message: 'Category is required' }
   }
 
-  // RVW-3 / RVW-4: trim the date and require an ISO calendar date, so a padded or
-  // non-ISO value cannot be stored and then silently dropped from the monthly total.
+  // RVW-3 / RVW-4 / RVW-015: trim the date and require an ISO calendar date, using the
+  // shared isIsoDate predicate so the read guard in src/storage.ts cannot drift from it.
   const date = input.date.trim()
   if (date === '') {
     return { ok: false, field: 'date', message: 'Date is required' }
   }
 
-  if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) {
+  if (!isIsoDate(date)) {
     return { ok: false, field: 'date', message: 'Date must be YYYY-MM-DD' }
   }
 
